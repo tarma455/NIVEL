@@ -1,0 +1,410 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nivelador Digital</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(145deg, #f5eadb, #e8d1b8);
+    color: #594333;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 25px 15px;
+}
+
+.container {
+    width: 100%;
+    max-width: 480px;
+    text-align: center;
+}
+
+header {
+    margin-bottom: 25px;
+}
+
+header h1 {
+    font-size: 29px;
+    color: #79533d;
+}
+
+header p {
+    color: #98775e;
+    margin-top: 7px;
+}
+
+.panel {
+    background: #fffaf3;
+    border-radius: 25px;
+    padding: 25px 18px;
+    box-shadow: 0 12px 35px #79533d20;
+    margin-bottom: 18px;
+}
+
+.status {
+    background: #f0e2d1;
+    border-radius: 14px;
+    padding: 13px;
+    font-weight: bold;
+    margin-bottom: 22px;
+    color: #966347;
+}
+
+.status.ok {
+    background: #dcebd8;
+    color: #426b43;
+}
+
+.level {
+    width: 260px;
+    height: 260px;
+    max-width: 100%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle, #f8eddd, #d8b99b);
+    border: 9px solid #a77958;
+    margin: auto;
+    position: relative;
+    overflow: hidden;
+    box-shadow: inset 0 5px 15px #79533d35,
+                0 5px 12px #79533d25;
+}
+
+.cross {
+    position: absolute;
+    background: #b48a6c80;
+}
+
+.cross.horizontal {
+    height: 2px;
+    width: 100%;
+    top: 50%;
+}
+
+.cross.vertical {
+    width: 2px;
+    height: 100%;
+    left: 50%;
+}
+
+.ring {
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    border: 2px solid #b48a6c;
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.center {
+    width: 12px;
+    height: 12px;
+    background: #765039;
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+}
+
+.bubble {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 25%,
+                #fff9d8, #d69a65 75%);
+    border: 3px solid #a96d47;
+    box-shadow: 0 3px 12px #8b563e65;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    transition: left .08s linear, top .08s linear;
+    z-index: 3;
+}
+
+.readings {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.reading {
+    background: #f1e4d4;
+    padding: 15px 8px;
+    border-radius: 15px;
+}
+
+.reading small {
+    display: block;
+    color: #98775e;
+    margin-bottom: 7px;
+}
+
+.reading strong {
+    font-size: 26px;
+    color: #79533d;
+}
+
+.buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    margin-top: 20px;
+}
+
+button {
+    border: none;
+    border-radius: 13px;
+    padding: 15px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    background: #986747;
+    color: white;
+}
+
+button.secondary {
+    background: #e9d5c0;
+    color: #684a35;
+}
+
+button:active {
+    transform: scale(.98);
+}
+
+.info {
+    font-size: 12px;
+    line-height: 1.6;
+    color: #967961;
+    margin-top: 18px;
+}
+
+footer {
+    font-size: 12px;
+    color: #98775e;
+    padding: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <h1>◉ Nivelador Digital</h1>
+    <p>Precisión y equilibrio en tus manos</p>
+</header>
+
+<div class="panel">
+
+    <div class="status" id="status">
+        SENSOR DESCONECTADO
+    </div>
+
+    <div class="level" id="level">
+
+        <div class="cross horizontal"></div>
+        <div class="cross vertical"></div>
+        <div class="ring"></div>
+        <div class="center"></div>
+        <div class="bubble" id="bubble"></div>
+
+    </div>
+
+    <div class="readings">
+
+        <div class="reading">
+            <small>INCLINACIÓN X</small>
+            <strong id="xValue">0.0°</strong>
+        </div>
+
+        <div class="reading">
+            <small>INCLINACIÓN Y</small>
+            <strong id="yValue">0.0°</strong>
+        </div>
+
+    </div>
+
+    <div class="buttons">
+
+        <button onclick="activateSensor()">
+            ACTIVAR SENSOR
+        </button>
+
+        <button class="secondary" onclick="calibrate()">
+            CALIBRAR PUNTO CERO
+        </button>
+
+    </div>
+
+    <p class="info">
+        Coloca tu celular sobre la superficie que deseas medir.
+        La burbuja se desplazará según la inclinación detectada.
+        El centro representa el equilibrio de 0°.
+    </p>
+
+</div>
+
+<footer>
+    NIVELADOR DIGITAL · MEDICIÓN EN TIEMPO REAL
+</footer>
+
+</div>
+
+<script>
+
+let sensorActive = false;
+
+let offsetX = 0;
+let offsetY = 0;
+
+let currentX = 0;
+let currentY = 0;
+
+const bubble = document.getElementById("bubble");
+const statusBox = document.getElementById("status");
+
+const xValue = document.getElementById("xValue");
+const yValue = document.getElementById("yValue");
+
+const maxMovement = 95;
+const sensitivity = 8;
+
+async function activateSensor() {
+
+    if (!window.isSecureContext) {
+        alert("Abre esta página mediante HTTPS para utilizar los sensores.");
+        return;
+    }
+
+    if (!window.DeviceOrientationEvent) {
+        alert("Tu dispositivo no soporta orientación mediante sensores.");
+        return;
+    }
+
+    try {
+
+        if (typeof DeviceOrientationEvent.requestPermission === "function") {
+
+            const permission =
+                await DeviceOrientationEvent.requestPermission();
+
+            if (permission !== "granted") {
+                alert("Necesitas permitir el acceso al sensor.");
+                return;
+            }
+
+        }
+
+        window.addEventListener(
+            "deviceorientation",
+            handleOrientation
+        );
+
+        sensorActive = true;
+
+        statusBox.textContent = "SENSOR ACTIVO";
+        statusBox.classList.remove("ok");
+
+    } catch (error) {
+
+        alert("No fue posible activar el sensor.");
+
+    }
+
+}
+
+function handleOrientation(event) {
+
+    if (event.beta === null || event.gamma === null) {
+        return;
+    }
+
+    // Beta: inclinación frontal.
+    // Gamma: inclinación lateral.
+
+    currentX = event.gamma - offsetX;
+    currentY = event.beta - offsetY;
+
+    updateLevel();
+
+}
+
+function updateLevel() {
+
+    xValue.textContent = currentX.toFixed(1) + "°";
+    yValue.textContent = currentY.toFixed(1) + "°";
+
+    // Limitar el desplazamiento de la burbuja.
+
+    let moveX = Math.max(
+        -maxMovement,
+        Math.min(maxMovement, currentX * sensitivity)
+    );
+
+    let moveY = Math.max(
+        -maxMovement,
+        Math.min(maxMovement, currentY * sensitivity)
+    );
+
+    bubble.style.left = `calc(50% + ${moveX}px)`;
+    bubble.style.top = `calc(50% + ${moveY}px)`;
+
+    // Determinar si la superficie está nivelada.
+
+    if (
+        Math.abs(currentX) <= 0.5 &&
+        Math.abs(currentY) <= 0.5
+    ) {
+
+        statusBox.textContent = "✓ EQUILIBRIO PERFECTO";
+        statusBox.classList.add("ok");
+
+    } else {
+
+        statusBox.textContent = "INCLINACIÓN DETECTADA";
+        statusBox.classList.remove("ok");
+
+    }
+
+}
+
+function calibrate() {
+
+    if (!sensorActive) {
+        alert("Primero activa el sensor.");
+        return;
+    }
+
+    offsetX += currentX;
+    offsetY += currentY;
+
+    currentX = 0;
+    currentY = 0;
+
+    updateLevel();
+
+    alert("Punto cero calibrado correctamente.");
+
+}
+
+</script>
+
+</body>
+</html>
