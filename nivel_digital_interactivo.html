@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Nivel Digital de Inclinación</title>
+    <!-- Tailwind CSS para el diseño estilizado y responsivo -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons para iconografía moderna -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            touch-action: manipulation;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .font-digital {
+            font-family: 'Orbitron', monospace;
+        }
+
+        /* Animaciones suaves para la burbuja e indicadores */
+        .bubble-transition {
+            transition: transform 0.08s ease-out;
+        }
+
+        .glow-level {
+            box-shadow: 0 0 25px rgba(34, 197, 94, 0.4);
+        }
+
+        .glow-amber {
+            box-shadow: 0 0 20px rgba(245, 158, 11, 0.2);
+        }
+
+        /* Gradientes para las ampollas de nivel */
+        .vial-gradient-horizontal {
+            background: linear-gradient(180deg, rgba(255,255,255,0.3) 0%, rgba(255,255,255,0) 40%, rgba(0,0,0,0.2) 100%);
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col justify-between overflow-x-hidden selection:bg-emerald-500 selection:text-white">
+
+    <!-- Encabezado principal -->
+    <header class="w-full bg-slate-900/80 backdrop-blur-md border-b border-slate-800 p-4 sticky top-0 z-50">
+        <div class="max-w-md mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-lg bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400">
+                    <i data-lucide="compass" class="w-5 h-5"></i>
+                </div>
+                <h1 class="text-lg font-bold bg-gradient-to-r from-emerald-400 to-teal-200 bg-clip-text text-transparent">
+                    Nivel Digital 360°
+                </h1>
+            </div>
+            
+            <div class="flex items-center gap-2">
+                <!-- Estado del sensor / Indicador -->
+                <span id="sensorStatusBadge" class="text-xs px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20 flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                    <span id="sensorStatusText">Demo Touch</span>
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenido Principal -->
+    <main class="w-full max-w-md mx-auto p-4 flex-1 flex flex-col justify-around gap-6">
+
+        <!-- Banner de solicitud de permiso para iOS/Sensores -->
+        <div id="permissionBanner" class="bg-slate-900 border border-indigo-500/30 rounded-2xl p-4 shadow-lg shadow-indigo-950/20 flex flex-col gap-3">
+            <div class="flex items-start gap-3">
+                <div class="p-2 bg-indigo-500/20 text-indigo-400 rounded-xl">
+                    <i data-lucide="smartphone" class="w-6 h-6"></i>
+                </div>
+                <div class="flex-1">
+                    <h3 class="text-sm font-semibold text-slate-200">Acceso a Sensores</h3>
+                    <p class="text-xs text-slate-400 mt-0.5">Para medir la inclinación usando el giroscopio del teléfono, presiona activar.</p>
+                </div>
+            </div>
+            <button id="btnRequestPermission" onclick="requestSensorPermission()" class="w-full py-2.5 px-4 bg-indigo-600 hover:bg-indigo-500 active:bg-indigo-700 text-white text-xs font-semibold rounded-xl shadow-md transition duration-200 flex items-center justify-center gap-2">
+                <i data-lucide="zap" class="w-4 h-4"></i>
+                Activar Sensores de Movimiento
+            </button>
+        </div>
+
+        <!-- Indicador Principal: Inclinación en Grados -->
+        <div class="flex flex-col items-center justify-center">
+            <div id="mainAngleDisplay" class="text-center p-4 rounded-3xl transition-all duration-300 w-full bg-slate-900/60 border border-slate-800">
+                <span class="text-xs font-semibold tracking-wider uppercase text-slate-400 block mb-1">Ángulo Combinado</span>
+                <div class="flex items-baseline justify-center gap-1">
+                    <span id="txtPitchAngle" class="text-6xl font-extrabold font-digital text-slate-100 tracking-tight">0.0</span>
+                    <span class="text-3xl font-light text-slate-400">°</span>
+                </div>
+                <p id="txtLevelStatus" class="text-xs font-medium text-amber-400 mt-2 flex items-center justify-center gap-1">
+                    <i data-lucide="alert-circle" class="w-3.5 h-3.5"></i>
+                    Desnivelado
+                </p>
+            </div>
+        </div>
+
+        <!-- VISUALIZADOR 2D: DIANA DE BURBUJA CIRCULAR -->
+        <div class="relative flex items-center justify-center my-2">
+            <!-- Anillo Exterior / Diana -->
+            <div id="bullseyeContainer" class="relative w-64 h-64 rounded-full bg-slate-900 border-4 border-slate-800 flex items-center justify-center shadow-2xl overflow-hidden transition-all duration-300">
+                
+                <!-- Rejilla y Marcas de Diana -->
+                <div class="absolute inset-0 border border-slate-800/60 rounded-full scale-75"></div>
+                <div class="absolute inset-0 border border-slate-800/40 rounded-full scale-50"></div>
+                <div class="absolute inset-0 border border-slate-800/30 rounded-full scale-25"></div>
+                
+                <!-- Líneas de Cruz central -->
+                <div class="absolute w-full h-[1px] bg-slate-800"></div>
+                <div class="absolute h-full w-[1px] bg-slate-800"></div>
+
+                <!-- Círculo Central Objetivo (Cero) -->
+                <div id="centerTarget" class="absolute w-12 h-12 rounded-full border-2 border-dashed border-slate-600 transition-colors duration-300 flex items-center justify-center">
+                    <div class="w-1.5 h-1.5 rounded-full bg-slate-600"></div>
+                </div>
+
+                <!-- Burbuja de Aire Móvil -->
+                <div id="bubble2D" class="absolute w-10 h-10 rounded-full bg-amber-400/80 border-2 border-amber-200 shadow-lg shadow-amber-500/50 bubble-transition flex items-center justify-center backdrop-blur-sm z-10" style="transform: translate(0px, 0px);">
+                    <div class="w-3 h-3 rounded-full bg-white/60"></div>
+                </div>
+
+                <!-- Efecto de cristal convexo / Brillo -->
+                <div class="absolute inset-0 rounded-full vial-gradient-horizontal pointer-events-none"></div>
+            </div>
+        </div>
+
+        <!-- NIVELES TUBULARES (PITCH Y ROLL INDIVIDUALES) -->
+        <div class="grid grid-cols-2 gap-3">
+            <!-- Eje X / Roll (Inclinación Lateral) -->
+            <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-3 flex flex-col gap-2">
+                <div class="flex justify-between items-center text-xs">
+                    <span class="text-slate-400 font-medium">Inclinación Lateral (Roll)</span>
+                    <span id="txtRollValue" class="font-digital text-slate-200 font-bold">0.0°</span>
+                </div>
+                <!-- Tubo Nivel Horizontal -->
+                <div class="relative w-full h-7 bg-slate-950 rounded-full border border-slate-800 overflow-hidden flex items-center justify-center p-1">
+                    <!-- Marca Central -->
+                    <div class="absolute h-full w-6 border-x border-slate-700/80 z-10"></div>
+                    <!-- Burbuja Horizontal -->
+                    <div id="vialHorizontalBubble" class="absolute w-7 h-5 rounded-full bg-amber-400/80 border border-amber-200 shadow-md bubble-transition" style="transform: translateX(0px);"></div>
+                </div>
+            </div>
+
+            <!-- Eje Y / Pitch (Inclinación Frontal) -->
+            <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-3 flex flex-col gap-2">
+                <div class="flex justify-between items-center text-xs">
+                    <span class="text-slate-400 font-medium">Inclinación Frontal (Pitch)</span>
+                    <span id="txtPitchSubValue" class="font-digital text-slate-200 font-bold">0.0°</span>
+                </div>
+                <!-- Tubo Nivel Vertical (Simulado horizontalmente) -->
+                <div class="relative w-full h-7 bg-slate-950 rounded-full border border-slate-800 overflow-hidden flex items-center justify-center p-1">
+                    <!-- Marca Central -->
+                    <div class="absolute h-full w-6 border-x border-slate-700/80 z-10"></div>
+                    <!-- Burbuja Vertical -->
+                    <div id="vialVerticalBubble" class="absolute w-7 h-5 rounded-full bg-amber-400/80 border border-amber-200 shadow-md bubble-transition" style="transform: translateX(0px);"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PANEL DE CONTROLES Y ACCIONES -->
+        <div class="flex items-center gap-3">
+            <!-- Botón Calibrar a Cero -->
+            <button onclick="calibrateToZero()" class="flex-1 py-3 px-4 bg-slate-800 hover:bg-slate-700 active:bg-slate-900 border border-slate-700 text-slate-200 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 transition duration-200 shadow-sm">
+                <i data-lucide="target" class="w-4 h-4 text-emerald-400"></i>
+                Calibrar a Cero ( Tare )
+            </button>
+
+            <!-- Botón Resetear Calibración -->
+            <button onclick="resetCalibration()" title="Restablecer calibración" class="py-3 px-3 bg-slate-800 hover:bg-slate-700 active:bg-slate-900 border border-slate-700 text-slate-400 hover:text-slate-200 rounded-xl transition duration-200">
+                <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+            </button>
+        </div>
+
+        <!-- Instrucción/Modo Interactivo de Respaldo -->
+        <div class="text-center text-[11px] text-slate-500 bg-slate-900/40 border border-slate-800/60 rounded-xl p-2.5">
+            <p id="touchHelpText">💡 <b>Nota de uso:</b> En dispositivos móviles se activará el giroscopio. En PC o sin sensores, arrastra el círculo de arriba para simular la inclinación.</p>
+        </div>
+
+    </main>
+
+    <!-- Pie de página -->
+    <footer class="w-full text-center py-3 text-[11px] text-slate-600 border-t border-slate-900">
+        Nivel Digital Web • JavaScript Sensor API
+    </footer>
+
+    <!-- LÓGICA JAVASCRIPT -->
+    <script>
+        // Variables globales del estado
+        let rawPitch = 0; // Inclinación eje X (-180 a 180)
+        let rawRoll = 0;  // Inclinación eje Y (-90 a 90)
+
+        // Offsets para Calibración (Tare)
+        let offsetPitch = 0;
+        let offsetRoll = 0;
+
+        let isSensorActive = false;
+        let isTouchingSim = false;
+
+        // Tolerancia de inclinación considerada "Nivelada" (en grados)
+        const LEVEL_THRESHOLD = 0.8; 
+
+        // Elementos del DOM
+        const txtPitchAngle = document.getElementById('txtPitchAngle');
+        const txtLevelStatus = document.getElementById('txtLevelStatus');
+        const txtRollValue = document.getElementById('txtRollValue');
+        const txtPitchSubValue = document.getElementById('txtPitchSubValue');
+        const mainAngleDisplay = document.getElementById('mainAngleDisplay');
+        const centerTarget = document.getElementById('centerTarget');
+
+        const bubble2D = document.getElementById('bubble2D');
+        const bullseyeContainer = document.getElementById('bullseyeContainer');
+        const vialHorizontalBubble = document.getElementById('vialHorizontalBubble');
+        const vialVerticalBubble = document.getElementById('vialVerticalBubble');
+
+        const sensorStatusBadge = document.getElementById('sensorStatusBadge');
+        const sensorStatusText = document.getElementById('sensorStatusText');
+        const permissionBanner = document.getElementById('permissionBanner');
+
+        // Inicializar iconos de Lucide
+        lucide.createIcons();
+
+        // 1. Inicialización y Event Listeners
+        window.addEventListener('DOMContentLoaded', () => {
+            initSensors();
+            setupTouchSimulation();
+        });
+
+        // Intentar escuchar eventos de orientación directamente
+        function initSensors() {
+            if (window.DeviceOrientationEvent) {
+                // Verificar si requiere permiso explícito (iOS 13+)
+                if (typeof DeviceOrientationEvent.requestPermission === 'function') {
+                    permissionBanner.classList.remove('hidden');
+                } else {
+                    permissionBanner.classList.add('hidden');
+                    window.addEventListener('deviceorientation', handleOrientation, true);
+                }
+            } else {
+                updateStatusBadge(false, "Sin Giroscopio");
+            }
+        }
+
+        // Solicitud de permisos para dispositivos iOS / Motores modernos
+        async function requestSensorPermission() {
+            if (typeof DeviceOrientationEvent.requestPermission === 'function') {
+                try {
+                    const response = await DeviceOrientationEvent.requestPermission();
+                    if (response === 'granted') {
+                        permissionBanner.classList.add('hidden');
+                        window.addEventListener('deviceorientation', handleOrientation, true);
+                        updateStatusBadge(true, "Sensor Activo");
+                    } else {
+                        alert("Permiso denegado para acceder a los sensores de movimiento.");
+                    }
+                } catch (error) {
+                    console.error("Error al solicitar permiso:", error);
+                    alert("Error al acceder a los sensores de inclinación.");
+                }
+            }
+        }
+
+        // 2. Manejador de eventos del Sensor DeviceOrientation
+        function handleOrientation(event) {
+            // beta: inclinación de adelante hacia atrás [-180, 180]
+            // gamma: inclinación de izquierda a derecha [-90, 90]
+            if (event.beta === null && event.gamma === null) return;
+
+            if (!isSensorActive) {
+                isSensorActive = true;
+                updateStatusBadge(true, "Giroscopio ON");
+                permissionBanner.classList.add('hidden');
+            }
+
+            rawPitch = event.beta || 0;
+            rawRoll = event.gamma || 0;
+
+            updateUI();
+        }
+
+        // 3. Procesar y actualizar interfaz
+        function updateUI() {
+            // Aplicar offset de calibración
+            let pitch = rawPitch - offsetPitch;
+            let roll = rawRoll - offsetRoll;
+
+            // Limitar rangos razonables
+            pitch = Math.max(-90, Math.min(90, pitch));
+            roll = Math.max(-90, Math.min(90, roll));
+
+            // Calcular el ángulo total de desviación respecto a la horizontal
+            // Fórmulas trigonométricas para inclinación global
+            const totalTilt = Math.sqrt(pitch * pitch + roll * roll);
+
+            // Mapear valores para mostrar en pantalla
+            txtPitchAngle.textContent = totalTilt.toFixed(1);
+            txtRollValue.textContent = `${roll >= 0 ? '+' : ''}${roll.toFixed(1)}°`;
+            txtPitchSubValue.textContent = `${pitch >= 0 ? '+' : ''}${pitch.toFixed(1)}°`;
+
+            // Verificar si está nivelado dentro del umbral (p. ej. 0.8°)
+            const isLevel = totalTilt <= LEVEL_THRESHOLD;
+
+            updateVisualColors(isLevel, totalTilt);
+            updateBubblePositions(pitch, roll);
+        }
+
+        // Cambia esquemas de color (Verde cuando está nivelado, Ámbar cuando no)
+        function updateVisualColors(isLevel, totalTilt) {
+            if (isLevel) {
+                // Estado NIVELADO (Verde)
+                txtLevelStatus.innerHTML = `<i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> ¡Nivel Perfectamente Plano!`;
+                txtLevelStatus.className = "text-xs font-semibold text-emerald-400 mt-2 flex items-center justify-center gap-1";
+
+                mainAngleDisplay.className = "text-center p-4 rounded-3xl transition-all duration-300 w-full bg-emerald-950/30 border border-emerald-500/50 glow-level";
+                centerTarget.className = "absolute w-12 h-12 rounded-full border-2 border-emerald-400 bg-emerald-500/20 transition-colors duration-300 flex items-center justify-center";
+
+                bubble2D.className = "absolute w-10 h-10 rounded-full bg-emerald-400 border-2 border-emerald-200 shadow-lg shadow-emerald-500/80 bubble-transition flex items-center justify-center backdrop-blur-sm z-10";
+                vialHorizontalBubble.className = "absolute w-7 h-5 rounded-full bg-emerald-400 border border-emerald-200 shadow-md bubble-transition";
+                vialVerticalBubble.className = "absolute w-7 h-5 rounded-full bg-emerald-400 border border-emerald-200 shadow-md bubble-transition";
+            } else {
+                // Estado DESNIVELADO (Ámbar/Gris)
+                txtLevelStatus.innerHTML = `<i data-lucide="alert-circle" class="w-3.5 h-3.5"></i> Desviación: ${totalTilt.toFixed(1)}°`;
+                txtLevelStatus.className = "text-xs font-medium text-amber-400 mt-2 flex items-center justify-center gap-1";
+
+                mainAngleDisplay.className = "text-center p-4 rounded-3xl transition-all duration-300 w-full bg-slate-900/60 border border-slate-800";
+                centerTarget.className = "absolute w-12 h-12 rounded-full border-2 border-dashed border-slate-600 transition-colors duration-300 flex items-center justify-center";
+
+                bubble2D.className = "absolute w-10 h-10 rounded-full bg-amber-400/80 border-2 border-amber-200 shadow-lg shadow-amber-500/50 bubble-transition flex items-center justify-center backdrop-blur-sm z-10";
+                vialHorizontalBubble.className = "absolute w-7 h-5 rounded-full bg-amber-400/80 border border-amber-200 shadow-md bubble-transition";
+                vialVerticalBubble.className = "absolute w-7 h-5 rounded-full bg-amber-400/80 border border-amber-200 shadow-md bubble-transition";
+            }
+            lucide.createIcons();
+        }
+
+        // Mover físicamente las burbujas virtuales en la UI
+        function updateBubblePositions(pitch, roll) {
+            const maxRadius = 95; // Radio máximo de desplazamiento en píxeles dentro de la diana
+
+            // Calcular posición X e Y mapeada
+            // Invertimos o escalamos según el ángulo de inclinación (-45° a 45° como rango completo)
+            const posX = Math.max(-maxRadius, Math.min(maxRadius, (roll / 45) * maxRadius));
+            const posY = Math.max(-maxRadius, Math.min(maxRadius, (pitch / 45) * maxRadius));
+
+            // Mover burbuja 2D Diana
+            bubble2D.style.transform = `translate(${posX}px, ${posY}px)`;
+
+            // Mover niveles tubulares secundarios (rango -40px a 40px)
+            const vialMaxX = 40;
+            const vialX = Math.max(-vialMaxX, Math.min(vialMaxX, (roll / 45) * vialMaxX));
+            const vialY = Math.max(-vialMaxX, Math.min(vialMaxX, (pitch / 45) * vialMaxX));
+
+            vialHorizontalBubble.style.transform = `translateX(${vialX}px)`;
+            vialVerticalBubble.style.transform = `translateX(${vialY}px)`;
+        }
+
+        // 4. Funciones de Calibración
+        function calibrateToZero() {
+            offsetPitch = rawPitch;
+            offsetRoll = rawRoll;
+            updateUI();
+            
+            // Efecto de feedback visual rápido
+            mainAngleDisplay.classList.add('ring-2', 'ring-emerald-400');
+            setTimeout(() => {
+                mainAngleDisplay.classList.remove('ring-2', 'ring-emerald-400');
+            }, 300);
+        }
+
+        function resetCalibration() {
+            offsetPitch = 0;
+            offsetRoll = 0;
+            updateUI();
+        }
+
+        function updateStatusBadge(active, text) {
+            sensorStatusText.textContent = text;
+            if (active) {
+                sensorStatusBadge.className = "text-xs px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 flex items-center gap-1.5";
+            } else {
+                sensorStatusBadge.className = "text-xs px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20 flex items-center gap-1.5";
+            }
+        }
+
+        // 5. Simulación por Ratón / Táctil (Para pruebas en Computadoras)
+        function setupTouchSimulation() {
+            const handleMove = (clientX, clientY) => {
+                if (isSensorActive) return; // Si hay sensor real activo, ignorar simulación
+                
+                const rect = bullseyeContainer.getBoundingClientRect();
+                const centerX = rect.left + rect.width / 2;
+                const centerY = rect.top + rect.height / 2;
+
+                const deltaX = clientX - centerX;
+                const deltaY = clientY - centerY;
+
+                // Convertir distancia en píxeles a grados simulados
+                rawRoll = (deltaX / (rect.width / 2)) * 45;
+                rawPitch = (deltaY / (rect.height / 2)) * 45;
+
+                updateUI();
+            };
+
+            bullseyeContainer.addEventListener('mousedown', (e) => {
+                isTouchingSim = true;
+                handleMove(e.clientX, e.clientY);
+            });
+
+            window.addEventListener('mousemove', (e) => {
+                if (isTouchingSim) handleMove(e.clientX, e.clientY);
+            });
+
+            window.addEventListener('mouseup', () => {
+                isTouchingSim = false;
+            });
+
+            // Eventos Táctiles para prueba táctil en pantalla si no responde el sensor
+            bullseyeContainer.addEventListener('touchmove', (e) => {
+                if (e.touches.length > 0) {
+                    handleMove(e.touches[0].clientX, e.touches[0].clientY);
+                }
+            }, { passive: true });
+        }
+    </script>
+</body>
+</html>
