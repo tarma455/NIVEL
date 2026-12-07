@@ -193,4 +193,153 @@
       border-radius: 16px;
       padding: 16px;
       width: 100%;
-      display:
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .simulation-box label {
+      font-size: 0.8rem;
+      color: var(--subtext);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Nivel Profesional 90°</h1>
+    <p class="subtitle">Modo Horizontal / Apoyado en Pared</p>
+  </header>
+
+  <div class="main-container">
+    <div class="gauge-card">
+      <div class="gauge-display">
+        <svg class="gauge-svg" viewBox="0 0 200 200">
+          <circle class="gauge-bg" cx="100" cy="100" r="90" />
+          <circle id="gaugeFill" class="gauge-fill" cx="100" cy="100" r="90" />
+        </svg>
+        <div class="angle-text-container">
+          <span id="angleText" class="angle-value">0.0</span>
+          <span class="angle-unit">GRADOS (°)</span>
+        </div>
+      </div>
+
+      <div class="bar-container">
+        <div class="bar-target"></div>
+        <div id="bubble" class="bar-bubble"></div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button id="permissionBtn" class="primary" style="display: none;">Permitir Sensor</button>
+      <button id="zeroBtn">Calibrar (Cero)</button>
+    </div>
+
+    <div class="simulation-box">
+      <label for="simSlider">Simulador (útil en PC sin giroscopio):</label>
+      <input type="range" id="simSlider" min="0" max="90" value="0" step="0.1">
+    </div>
+  </div>
+
+  <script>
+    const angleText = document.getElementById('angleText');
+    const gaugeFill = document.getElementById('gaugeFill');
+    const bubble = document.getElementById('bubble');
+    const zeroBtn = document.getElementById('zeroBtn');
+    const permissionBtn = document.getElementById('permissionBtn');
+    const simSlider = document.getElementById('simSlider');
+
+    const CIRCUMFERENCE = 2 * Math.PI * 90; // 565.48
+    let offsetAngle = 0;
+    let currentRawAngle = 0;
+
+    // Actualizar interfaz visual
+    function updateDisplay(degrees) {
+      // Normalizar entre 0° y 90°
+      let clampedAngle = Math.abs(degrees);
+      if (clampedAngle > 90) clampedAngle = 90;
+
+      angleText.innerText = clampedAngle.toFixed(1);
+
+      // Actualizar círculo de progreso (0° a 90°)
+      const progress = clampedAngle / 90;
+      const dashoffset = CIRCUMFERENCE * (1 - progress);
+      gaugeFill.style.strokeDashoffset = dashoffset;
+
+      // Cambiar color si está perfectamente nivelado (0° o 90° con margen de 0.5°)
+      const isLevel = clampedAngle <= 0.5 || Math.abs(clampedAngle - 90) <= 0.5;
+      const color = isLevel ? '#10b981' : (clampedAngle > 45 ? '#f59e0b' : '#3b82f6');
+      
+      gaugeFill.style.stroke = color;
+      bubble.style.background = color;
+
+      // Mover la burbuja horizontalmente
+      // Map 0° -> 50% (centro), 90° -> 95% (derecha), -90° -> 5% (izquierda)
+      const bubblePos = 50 + (degrees / 90) * 45;
+      bubble.style.left = `${Math.max(5, Math.min(95, bubblePos))}%`;
+    }
+
+    // Procesar lectura del acelerómetro
+    function handleMotion(event) {
+      const accel = event.accelerationIncludingGravity;
+      if (!accel) return;
+
+      const x = accel.x || 0;
+      const y = accel.y || 0;
+      const z = accel.z || 0;
+
+      // Cálculo de inclinación con respecto al plano vertical/horizontal mediante arctan2
+      // Funciona si el teléfono está de canto o plano en la pared en horizontal
+      let radians = Math.atan2(y, Math.sqrt(x * x + z * z));
+      let degrees = radians * (180 / Math.PI);
+
+      currentRawAngle = degrees;
+      updateDisplay(currentRawAngle - offsetAngle);
+    }
+
+    // Calibración a cero
+    zeroBtn.addEventListener('click', () => {
+      offsetAngle = currentRawAngle;
+    });
+
+    // Simulador con slider para PC
+    simSlider.addEventListener('input', (e) => {
+      const val = parseFloat(e.target.value);
+      currentRawAngle = val;
+      updateDisplay(val - offsetAngle);
+    });
+
+    // Gestión de Permisos (iOS 13+)
+    async function requestSensorPermission() {
+      if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') {
+        try {
+          const response = await DeviceMotionEvent.requestPermission();
+          if (response === 'granted') {
+            permissionBtn.style.display = 'none';
+            window.addEventListener('devicemotion', handleMotion);
+          } else {
+            alert('Permiso de acelerómetro denegado.');
+          }
+        } catch (err) {
+          console.error(err);
+        }
+      } else {
+        window.addEventListener('devicemotion', handleMotion);
+      }
+    }
+
+    // Comprobar si requiere botón de permisos
+    if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') {
+      permissionBtn.style.display = 'block';
+      permissionBtn.addEventListener('click', requestSensorPermission);
+    } else if ('DeviceMotionEvent' in window) {
+      window.addEventListener('devicemotion', handleMotion);
+    }
+  </script>
+</body>
+</html>
