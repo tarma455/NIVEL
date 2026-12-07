@@ -3,203 +3,196 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Investigación Científica</title>
 
 <style>
-*{
- box-sizing:border-box;
+* {
+    box-sizing: border-box;
 }
 
-body{
- margin:0;
- background:#eee9df;
- font-family:Arial,sans-serif;
- color:#333;
+body {
+    margin: 0;
+    background: #eee9df;
+    font-family: Arial, sans-serif;
+    color: #333;
 }
 
-header{
- background:#795b45;
- color:white;
- text-align:center;
- padding:25px;
+header {
+    background: #795b45;
+    color: white;
+    text-align: center;
+    padding: 25px;
 }
 
-main{
- max-width:850px;
- margin:25px auto;
- padding:25px;
- background:white;
- border-radius:12px;
- line-height:1.7;
- box-shadow:0 5px 20px #0002;
+main {
+    max-width: 850px;
+    margin: 25px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 12px;
+    line-height: 1.7;
+    box-shadow: 0 5px 20px #0002;
 }
 
-h2{
- color:#795b45;
+h2 {
+    color: #795b45;
 }
 
-button{
- background:#795b45;
- color:white;
- border:0;
- padding:14px 20px;
- border-radius:7px;
- cursor:pointer;
- font-weight:bold;
+button {
+    background: #795b45;
+    color: white;
+    border: 0;
+    padding: 14px 20px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
 }
 
-#infection{
- display:none;
- position:fixed;
- inset:0;
- z-index:100;
- background:#080808;
- color:#ff2929;
- font-family:monospace;
- overflow:hidden;
+#infection {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: #080808;
+    color: #ff2929;
+    font-family: monospace;
+    overflow: hidden;
 }
 
-.top{
- background:#a00000;
- color:white;
- padding:14px;
- text-align:center;
- font-weight:bold;
- letter-spacing:1px;
+.top {
+    background: #a00000;
+    color: white;
+    padding: 14px;
+    text-align: center;
+    font-weight: bold;
+    letter-spacing: 1px;
 }
 
-.warning{
- text-align:center;
- padding:15px;
+.warning {
+    text-align: center;
+    padding: 15px;
 }
 
-.warning h1{
- font-size:clamp(25px,6vw,48px);
- animation:blink .6s infinite;
+.warning h1 {
+    font-size: clamp(25px, 6vw, 48px);
+    animation: blink .6s infinite;
 }
 
-@keyframes blink{
- 50%{opacity:.3}
+@keyframes blink {
+    50% { opacity: .3; }
 }
 
-.progress{
- height:18px;
- background:#333;
- margin:15px 0;
- border:1px solid #777;
+.progress {
+    height: 18px;
+    background: #333;
+    margin: 15px 0;
+    border: 1px solid #777;
 }
 
-#bar{
- width:0%;
- height:100%;
- background:#ff0000;
- transition:width .3s;
+#bar {
+    width: 0%;
+    height: 100%;
+    background: #ff0000;
+    transition: width .3s;
 }
 
-#percent{
- text-align:center;
- font-size:25px;
+#percent {
+    text-align: center;
+    font-size: 25px;
 }
 
-#screens{
- position:absolute;
- inset:155px 0 0;
- overflow:hidden;
- pointer-events:none;
+#screens {
+    position: absolute;
+    inset: 155px 0 0;
+    overflow: hidden;
+    pointer-events: none;
 }
 
-.popup{
- position:absolute;
- width:230px;
- min-height:115px;
- background:#171717;
- border:2px solid #ed2222;
- box-shadow:0 0 18px #ff000077;
- color:#ff5555;
- padding:12px;
- animation:appear .2s ease-out;
+.popup {
+    position: absolute;
+    width: min(230px, 65vw);
+    min-height: 115px;
+    background: #171717;
+    border: 2px solid #ed2222;
+    box-shadow: 0 0 18px #ff000077;
+    color: #ff5555;
+    padding: 12px;
+    animation: appear .2s ease-out;
 }
 
-.popup b{
- display:block;
- background:#900000;
- color:white;
- padding:7px;
- margin:-12px -12px 10px;
- font-size:12px;
+.popup b {
+    display: block;
+    background: #900000;
+    color: white;
+    padding: 7px;
+    margin: -12px -12px 10px;
+    font-size: 12px;
 }
 
-.popup p{
- font-size:13px;
+.popup p {
+    font-size: 13px;
 }
 
-@keyframes appear{
- from{
-  transform:scale(.4);
-  opacity:0;
- }
- to{
-  transform:scale(1);
-  opacity:1;
- }
+@keyframes appear {
+    from {
+        transform: scale(.4);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
 }
 
-.final{
- position:absolute;
- inset:0;
- background:#080000;
- display:none;
- align-items:center;
- justify-content:center;
- flex-direction:column;
- text-align:center;
- padding:20px;
- z-index:200;
+.final {
+    position: absolute;
+    inset: 0;
+    background: #080000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 20px;
+    z-index: 200;
 }
 
-.final h1{
- font-size:clamp(30px,7vw,55px);
- color:red;
- animation:blink .6s infinite;
+.final h1 {
+    font-size: clamp(30px, 7vw, 55px);
+    color: red;
+    animation: blink .6s infinite;
 }
 
-.final p{
- color:white;
- font-size:18px;
+.final p {
+    color: white;
+    font-size: 18px;
 }
 
-#reveal{
- display:none;
- position:absolute;
- bottom:20px;
- left:50%;
- transform:translateX(-50%);
- background:#176b36;
- z-index:300;
- white-space:nowrap;
+#reveal {
+    display: none;
+    background: #176b36;
+    margin-top: 15px;
+    z-index: 300;
 }
 
-#emergency{
- position:fixed;
- bottom:8px;
- right:8px;
- z-index:500;
- background:#333;
- color:white;
- opacity:.55;
- padding:8px 12px;
- font-size:11px;
+#emergency {
+    position: fixed;
+    bottom: 8px;
+    right: 8px;
+    z-index: 500;
+    background: #333;
+    color: white;
+    opacity: .65;
+    padding: 9px 12px;
+    font-size: 11px;
 }
 
-@media(max-width:500px){
- main{
-  margin:12px;
-  padding:18px;
- }
- .popup{
-  width:min(210px,65vw);
- }
+@media(max-width:500px) {
+    main {
+        margin: 12px;
+        padding: 18px;
+    }
 }
 </style>
 </head>
@@ -207,488 +200,557 @@ button{
 <body>
 
 <header>
-<h1>INVESTIGACIÓN CIENTÍFICA</h1>
-<p>Historia y evolución del nivel de burbuja</p>
+    <h1>INVESTIGACIÓN CIENTÍFICA</h1>
+    <p>Historia y evolución del nivel de burbuja</p>
 </header>
 
 <main>
 
-<h2>1. Historia del nivel</h2>
+    <h2>1. Historia del nivel</h2>
 
-<p>
-El nivel es una herramienta utilizada para determinar
-la horizontalidad y verticalidad de superficies.
-Su desarrollo fue fundamental para la arquitectura
-y la ingeniería.
-</p>
+    <p>
+    El nivel es una herramienta utilizada para determinar
+    la horizontalidad y verticalidad de superficies.
+    Su desarrollo fue fundamental para la arquitectura
+    y la ingeniería.
+    </p>
 
-<h2>2. Funcionamiento</h2>
+    <h2>2. Funcionamiento</h2>
 
-<p>
-El instrumento tradicional utiliza una burbuja
-de aire dentro de un tubo con líquido.
-La gravedad permite identificar las inclinaciones.
-</p>
+    <p>
+    El instrumento tradicional utiliza una burbuja de aire
+    dentro de un tubo con líquido. La gravedad permite
+    identificar las inclinaciones.
+    </p>
 
-<h2>3. Tecnología moderna</h2>
+    <h2>3. Tecnología moderna</h2>
 
-<p>
-Los dispositivos actuales utilizan sensores
-electrónicos para calcular ángulos y detectar
-variaciones de posición.
-</p>
+    <p>
+    Los dispositivos actuales utilizan sensores electrónicos
+    para calcular ángulos y detectar variaciones de posición.
+    </p>
 
-<h2>4. Aplicaciones</h2>
+    <h2>4. Aplicaciones</h2>
 
-<ul>
-<li>Construcción.</li>
-<li>Arquitectura.</li>
-<li>Carpintería.</li>
-<li>Ingeniería civil.</li>
-</ul>
+    <ul>
+        <li>Construcción.</li>
+        <li>Arquitectura.</li>
+        <li>Carpintería.</li>
+        <li>Ingeniería civil.</li>
+    </ul>
 
-<h2>5. Conclusión</h2>
+    <h2>5. Conclusión</h2>
 
-<p>
-La evolución del nivel demuestra cómo la tecnología
-ha permitido mejorar la precisión de las mediciones.
-</p>
+    <p>
+    La evolución del nivel demuestra cómo la tecnología
+    ha permitido mejorar la precisión de las mediciones.
+    </p>
 
-<hr>
+    <hr>
 
-<button onclick="start()">
-INICIAR ANÁLISIS FINAL
-</button>
+    <button onclick="start()">
+        INICIAR ANÁLISIS FINAL
+    </button>
 
 </main>
 
 
+<!-- PANTALLA DE DIAGNÓSTICO -->
+
 <div id="infection">
 
-<div class="top">
-SYSTEM SECURITY CENTER — DIAGNOSTIC MODE
-</div>
+    <div class="top">
+        SYSTEM SECURITY CENTER — DIAGNOSTIC MODE
+    </div>
 
-<div class="warning">
+    <div class="warning">
 
-<h1>⚠ AMENAZA DETECTADA ⚠</h1>
+        <h1>⚠ AMENAZA DETECTADA ⚠</h1>
 
-<p>Analizando integridad del dispositivo...</p>
+        <p>Analizando integridad del dispositivo...</p>
 
-<div class="progress">
-<div id="bar"></div>
-</div>
+        <div class="progress">
+            <div id="bar"></div>
+        </div>
 
-<div id="percent">0%</div>
+        <div id="percent">0%</div>
 
-</div>
+    </div>
 
-<div id="screens"></div>
+    <div id="screens"></div>
 
 
-<div class="final" id="final">
+    <!-- REVELACIÓN FINAL -->
 
-<h1>DISPOSITIVO INFECTADO</h1>
+    <div class="final" id="final">
 
-<p>SE HAN DETECTADO MÚLTIPLES ALERTAS</p>
+        <h1>DISPOSITIVO INFECTADO</h1>
 
-<p id="counter"></p>
+        <p>SE HAN DETECTADO MÚLTIPLES ALERTAS</p>
 
-<br>
+        <p id="counter"></p>
 
-<h2 style="color:#55ff88">
-JAJAJA 😂 ¡HAS CAÍDO!
-</h2>
+        <br>
 
-<p>
-Era una simulación. Tu dispositivo está completamente bien.
-</p>
+        <h2 style="color:#55ff88">
+            JAJAJA 😂 ¡HAS CAÍDO!
+        </h2>
 
-<button onclick="stopPrank()">
-VOLVER A LA NORMALIDAD
-</button>
+        <p>
+            Era una simulación. Tu dispositivo está completamente bien.
+        </p>
 
-</div>
+        <button onclick="stopPrank()">
+            VOLVER A LA NORMALIDAD
+        </button>
 
-<button id="reveal" onclick="stopPrank()">
-SALIR
-</button>
+    </div>
+
+    <button id="reveal" onclick="stopPrank()">
+        SALIR
+    </button>
 
 </div>
 
 
 <button id="emergency" onclick="stopPrank()">
-Salir de la simulación
+    SALIR DE LA SIMULACIÓN
 </button>
 
 
 <script>
 
+// ======================================
+// VARIABLES GENERALES
+// ======================================
+
+let progress = 0;
+let timer = null;
+let popupTimer = null;
+let popupCount = 0;
+let running = false;
 
 let audioContext = null;
 let alarmOscillators = [];
 let alarmTimer = null;
 
-startEmergencyAlarm();
-function startEmergencyAlarm(){
 
-    if(!audioContext){
-        audioContext = new (
+// ======================================
+// SISTEMA DE AUDIO
+// ======================================
+
+function initAudio() {
+
+    if (!audioContext) {
+
+        const AudioCtx =
             window.AudioContext ||
-            window.webkitAudioContext
-        )();
+            window.webkitAudioContext;
+
+        if (!AudioCtx) return false;
+
+        audioContext = new AudioCtx();
+
     }
 
-    audioContext.resume();
+    if (audioContext.state === "suspended") {
+        audioContext.resume();
+    }
+
+    return true;
+}
+
+
+// Sirena electrónica continua
+
+function startEmergencyAlarm() {
+
+    if (!initAudio()) return;
 
     stopEmergencyAlarm();
 
     const ctx = audioContext;
 
-    // Sirena principal
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
 
     osc.type = "sawtooth";
-    osc.frequency.setValueAtTime(450,ctx.currentTime);
 
-    gain.gain.setValueAtTime(0.055,ctx.currentTime);
+    osc.frequency.value = 450;
+
+    gain.gain.value = 0.035;
 
     osc.connect(gain);
     gain.connect(ctx.destination);
 
-    osc.start();
+    // Sirena alternando frecuencias
 
-    // Oscilación de la sirena
-    osc.frequency.setValueAtTime(450,ctx.currentTime);
+    const lfo = ctx.createOscillator();
+    const lfoGain = ctx.createGain();
 
-    osc.frequency.linearRampToValueAtTime(
-        1050,ctx.currentTime+0.8
-    );
-
-    osc.frequency.linearRampToValueAtTime(
-        450,ctx.currentTime+1.6
-    );
-
-    const lfo=ctx.createOscillator();
-    const lfoGain=ctx.createGain();
-
-    lfo.frequency.value=0.65;
-    lfoGain.gain.value=300;
+    lfo.frequency.value = 0.65;
+    lfoGain.gain.value = 300;
 
     lfo.connect(lfoGain);
     lfoGain.connect(osc.frequency);
 
+    osc.start();
     lfo.start();
 
-    alarmOscillators.push(osc,lfo);
+    alarmOscillators.push(osc, lfo);
 
-    // Pitidos secundarios periódicos
-    alarmTimer=setInterval(()=>{
 
-        if(!audioContext)return;
+    // Pitidos secundarios
 
-        const beep=ctx.createOscillator();
-        const volume=ctx.createGain();
+    alarmTimer = setInterval(() => {
 
-        beep.type="square";
-        beep.frequency.value=1200;
+        if (!audioContext ||
+            audioContext.state !== "running") return;
+
+        const beep = ctx.createOscillator();
+        const volume = ctx.createGain();
+
+        beep.type = "square";
+        beep.frequency.value = 1200;
 
         volume.gain.setValueAtTime(
-            0.025,ctx.currentTime
+            0.018,
+            ctx.currentTime
         );
 
         volume.gain.exponentialRampToValueAtTime(
-            0.001,ctx.currentTime+0.18
+            0.001,
+            ctx.currentTime + 0.18
         );
 
         beep.connect(volume);
         volume.connect(ctx.destination);
 
         beep.start();
-        beep.stop(ctx.currentTime+0.2);
+
+        beep.stop(ctx.currentTime + 0.2);
 
         alarmOscillators.push(beep);
 
-    },1400);
+    }, 1800);
+
 }
 
-function stopEmergencyAlarm(){
+
+// Detener alarma
+
+function stopEmergencyAlarm() {
 
     clearInterval(alarmTimer);
-    alarmTimer=null;
 
-    alarmOscillators.forEach(osc=>{
-        try{osc.stop()}catch(e){}
-        try{osc.disconnect()}catch(e){}
+    alarmTimer = null;
+
+    alarmOscillators.forEach(osc => {
+
+        try {
+            osc.stop();
+        } catch(e) {}
+
+        try {
+            osc.disconnect();
+        } catch(e) {}
+
     });
 
-    alarmOscillators=[];
+    alarmOscillators = [];
+
 }
 
-function closeAudio(){
+
+// Sonido grave final
+
+function criticalAlert() {
+
+    if (!audioContext ||
+        audioContext.state !== "running") return;
+
+    const ctx = audioContext;
+
+    [180, 120, 900].forEach((frequency, index) => {
+
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+
+        const startTime =
+            ctx.currentTime + index * 0.55;
+
+        osc.type = "square";
+        osc.frequency.value = frequency;
+
+        gain.gain.setValueAtTime(
+            0.025,
+            startTime
+        );
+
+        gain.gain.exponentialRampToValueAtTime(
+            0.001,
+            startTime + 0.35
+        );
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc.start(startTime);
+        osc.stop(startTime + 0.4);
+
+    });
+
+}
+
+
+// Cerrar audio completamente
+
+function closeAudio() {
 
     stopEmergencyAlarm();
 
-    if(audioContext){
-        audioContext.close();
-        audioContext=null;
+    if (audioContext) {
+
+        const ctx = audioContext;
+
+        audioContext = null;
+
+        ctx.close().catch(() => {});
+
     }
+
 }
 
- 
-let progress=0;
-let timer=null;
-let popupTimer=null;
-let popupCount=0;
-let running=false;
 
-const messages=[
+// ======================================
+// INICIO DEL DIAGNÓSTICO
+// ======================================
 
-"ERROR DEL SISTEMA",
-"AMENAZA DETECTADA",
-"DISPOSITIVO INFECTADO",
-"ANÁLISIS DE SEGURIDAD",
-"FALLO DE INTEGRIDAD",
-"ALERTA CRÍTICA",
-"PROTOCOLO DE EMERGENCIA",
-"ANOMALÍA DETECTADA",
-"ADVERTENCIA DEL SISTEMA",
-"ACCESO NO AUTORIZADO",
-"ERROR DE SEGURIDAD",
-"INTEGRIDAD COMPROMETIDA"
+function start() {
+
+    if (running) return;
+
+    running = true;
+
+    const infection =
+        document.getElementById("infection");
+
+    infection.style.display = "block";
+
+    document.getElementById("emergency").style.display =
+        "block";
+
+    // El navegador puede requerir un gesto del usuario
+    // para permitir la reproducción de audio.
+
+    startEmergencyAlarm();
+
+    if (document.documentElement.requestFullscreen) {
+
+        document.documentElement
+            .requestFullscreen()
+            .catch(() => {});
+
+    }
+
+    // Carga progresiva
+
+    timer = setInterval(() => {
+
+        progress += 2;
+
+        document.getElementById("bar").style.width =
+            progress + "%";
+
+        document.getElementById("percent").textContent =
+            progress + "%";
+
+        if (progress >= 100) {
+
+            clearInterval(timer);
+
+            document.querySelector(".warning h1").textContent =
+                "PROTOCOLO DE SEGURIDAD ACTIVADO";
+
+            document.querySelector(".warning p").textContent =
+                "Inicializando diagnóstico final...";
+
+            startPopups();
+
+        }
+
+    }, 100);
+
+}
+
+
+// ======================================
+// GENERACIÓN DE ALERTAS
+// ======================================
+
+function startPopups() {
+
+    popupTimer = setInterval(() => {
+
+        if (popupCount >= 35) {
+
+            clearInterval(popupTimer);
+
+            showFinal();
+
+            return;
+
+        }
+
+        createPopup();
+
+        popupCount++;
+
+    }, 180);
+
+}
+
+
+// Mensajes de alerta
+
+const messages = [
+
+    "ERROR DEL SISTEMA",
+    "AMENAZA DETECTADA",
+    "DISPOSITIVO INFECTADO",
+    "ANÁLISIS DE SEGURIDAD",
+    "FALLO DE INTEGRIDAD",
+    "ALERTA CRÍTICA",
+    "PROTOCOLO DE EMERGENCIA",
+    "ANOMALÍA DETECTADA",
+    "ADVERTENCIA DEL SISTEMA",
+    "ACCESO NO AUTORIZADO",
+    "ERROR DE SEGURIDAD",
+    "INTEGRIDAD COMPROMETIDA"
 
 ];
 
-function stopAudio(){
- if(audioContext){
-   audioContext.close();
-   audioContext=null;
- }
-}
- 
-let audioContext = null;
 
-function initAudio(){
+// Crear ventana
 
- if(!audioContext){
-   audioContext = new (
-     window.AudioContext ||
-     window.webkitAudioContext
-   )();
- }
+function createPopup() {
 
- if(audioContext.state === "suspended"){
-   audioContext.resume();
- }
-}
+    const container =
+        document.getElementById("screens");
 
-// Pitido electrónico
-function beep(freq=800,duration=120){
+    const popup =
+        document.createElement("div");
 
- if(!audioContext)return;
+    popup.className = "popup";
 
- const osc=audioContext.createOscillator();
- const gain=audioContext.createGain();
+    const maxX = Math.max(
+        0,
+        window.innerWidth - 240
+    );
 
- osc.type="square";
- osc.frequency.value=freq;
+    const maxY = Math.max(
+        0,
+        window.innerHeight - 300
+    );
 
- gain.gain.setValueAtTime(
-   0.12,audioContext.currentTime
- );
+    popup.style.left =
+        Math.random() * maxX + "px";
 
- gain.gain.exponentialRampToValueAtTime(
-   0.001,audioContext.currentTime+duration/1000
- );
+    popup.style.top =
+        (155 + Math.random() * maxY) + "px";
 
- osc.connect(gain);
- gain.connect(audioContext.destination);
+    const message = messages[
+        Math.floor(Math.random() * messages.length)
+    ];
 
- osc.start();
- osc.stop(audioContext.currentTime+duration/1000);
-}
+    popup.innerHTML = `
 
-// Alarma electrónica alternada
-function alarm(){
+        <b>⚠ SECURITY ALERT</b>
 
- if(!audioContext)return;
+        <strong>${message}</strong>
 
- beep(950,250);
+        <p>
+        Se requiere intervención del administrador del sistema.
+        </p>
 
- setTimeout(()=>beep(650,250),300);
-}
+    `;
 
-// Alerta grave final
-function criticalAlert(){
-
- if(!audioContext)return;
-
- beep(180,500);
-
- setTimeout(()=>beep(120,650),550);
-
- setTimeout(()=>beep(900,350),1300);
-}
-
-
-function start(){
-
-initAudio();
-alarm();
- 
- if(running)return;
-
- running=true;
-
- document.getElementById("infection").style.display="block";
-
- document.getElementById("emergency").style.display="none";
-
- if(document.documentElement.requestFullscreen){
-  document.documentElement.requestFullscreen()
-  .catch(()=>{});
- }
-
- timer=setInterval(()=>{
-
-  progress+=2;
-
-  document.getElementById("bar").style.width=
-  progress+"%";
-
-  document.getElementById("percent").textContent=
-  progress+"%";
-
-  if(progress>=100){
-
-   clearInterval(timer);
-
-   document.querySelector(".warning h1").textContent=
-   "PROTOCOLO DE SEGURIDAD ACTIVADO";
-
-   document.querySelector(".warning p").textContent=
-   "Inicializando diagnóstico final...";
-
-   startPopups();
-
-  }
-
- },100);
+    container.appendChild(popup);
 
 }
 
 
-function startPopups(){
+// ======================================
+// PANTALLA FINAL
+// ======================================
 
- popupTimer=setInterval(()=>{
+function showFinal() {
 
-  if(popupCount>=35){
+    document.getElementById("final").style.display =
+        "flex";
 
-   clearInterval(popupTimer);
+    document.getElementById("counter").textContent =
+        "ALERTAS GENERADAS: " + popupCount;
 
-   showFinal();
-criticalAlert();
-   return;
+    document.getElementById("reveal").style.display =
+        "block";
 
-  }
-
-  createPopup();
-beep(
-  Math.random()>0.5 ? 850 : 550,
-  100
-);
-  popupCount++;
-
- },180);
+    criticalAlert();
 
 }
 
 
-function createPopup(){
+// ======================================
+// SALIDA Y RESTABLECIMIENTO
+// ======================================
 
- const container=document.getElementById("screens");
+function stopPrank() {
 
- const popup=document.createElement("div");
+    clearInterval(timer);
+    clearInterval(popupTimer);
 
- popup.className="popup";
+    timer = null;
+    popupTimer = null;
 
- const maxX=Math.max(0,window.innerWidth-240);
- const maxY=Math.max(0,window.innerHeight-300);
+    running = false;
 
- popup.style.left=Math.random()*maxX+"px";
+    closeAudio();
 
- popup.style.top=
- (155+Math.random()*maxY)+"px";
+    if (document.fullscreenElement) {
 
- const message=messages[
- Math.floor(Math.random()*messages.length)
- ];
+        document.exitFullscreen().catch(() => {});
 
- popup.innerHTML=`
+    }
 
- <b>⚠ SECURITY ALERT</b>
+    document.getElementById("infection").style.display =
+        "none";
 
- <strong>${message}</strong>
+    document.getElementById("screens").innerHTML =
+        "";
 
- <p>
- Se requiere intervención del administrador del sistema.
- </p>
+    document.getElementById("final").style.display =
+        "none";
 
- `;
+    document.getElementById("reveal").style.display =
+        "none";
 
- container.appendChild(popup);
+    document.getElementById("emergency").style.display =
+        "block";
 
-}
+    progress = 0;
+    popupCount = 0;
 
+    document.getElementById("bar").style.width =
+        "0%";
 
-function showFinal(){
+    document.getElementById("percent").textContent =
+        "0%";
 
- document.getElementById("final").style.display="flex";
+    document.querySelector(".warning h1").textContent =
+        "⚠ AMENAZA DETECTADA ⚠";
 
- document.getElementById("counter").textContent=
- "ALERTAS GENERADAS: "+popupCount;
-
- document.getElementById("reveal").style.display="block";
-
-}
-
-
-function stopPrank(){
-
- clearInterval(timer);
- clearInterval(popupTimer);
-
- running=false;
-
- if(document.fullscreenElement){
-
-  document.exitFullscreen().catch(()=>{});
-
- }
-
- document.getElementById("infection").style.display="none";
-
- document.getElementById("screens").innerHTML="";
-
- document.getElementById("final").style.display="none";
-
- document.getElementById("reveal").style.display="none";
-
- document.getElementById("emergency").style.display="block";
-
- progress=0;
- popupCount=0;
-
- document.getElementById("bar").style.width="0%";
-
- document.getElementById("percent").textContent="0%";
-
- document.querySelector(".warning h1").textContent=
- "⚠ AMENAZA DETECTADA ⚠";
-
- document.querySelector(".warning p").textContent=
- "Analizando integridad del dispositivo...";
+    document.querySelector(".warning p").textContent =
+        "Analizando integridad del dispositivo...";
 
 }
 
