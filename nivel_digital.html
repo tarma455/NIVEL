@@ -3,404 +3,248 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nivelador Digital</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Investigación del Nivel</title>
 
 <style>
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#eee9df;
+ color:#292929;
 }
-
-body {
-    font-family: 'Segoe UI', sans-serif;
-    background: linear-gradient(145deg, #f5eadb, #e8d1b8);
-    color: #594333;
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    padding: 25px 15px;
+header{
+ background:#795b45;
+ color:white;
+ padding:25px;
+ text-align:center;
 }
-
-.container {
-    width: 100%;
-    max-width: 480px;
-    text-align: center;
+main{
+ max-width:850px;
+ margin:25px auto;
+ padding:20px;
+ background:white;
+ border-radius:12px;
+ box-shadow:0 5px 20px #0002;
+ line-height:1.7;
 }
-
-header {
-    margin-bottom: 25px;
+h2{color:#795b45}
+button{
+ border:0;
+ padding:13px 20px;
+ border-radius:8px;
+ background:#795b45;
+ color:white;
+ cursor:pointer;
+ margin:8px 0;
 }
-
-header h1 {
-    font-size: 29px;
-    color: #79533d;
+#virus{
+ display:none;
+ position:fixed;
+ inset:0;
+ z-index:10;
+ background:#090909;
+ color:#ff3333;
+ padding:25px;
+ font-family:monospace;
+ overflow:auto;
 }
-
-header p {
-    color: #98775e;
-    margin-top: 7px;
+#virus h1{
+ text-align:center;
+ font-size:clamp(24px,6vw,45px);
+ animation:blink .7s infinite;
 }
-
-.panel {
-    background: #fffaf3;
-    border-radius: 25px;
-    padding: 25px 18px;
-    box-shadow: 0 12px 35px #79533d20;
-    margin-bottom: 18px;
+@keyframes blink{
+ 50%{opacity:.3}
 }
-
-.status {
-    background: #f0e2d1;
-    border-radius: 14px;
-    padding: 13px;
-    font-weight: bold;
-    margin-bottom: 22px;
-    color: #966347;
+.progress{
+ width:100%;
+ height:18px;
+ background:#333;
+ margin:20px 0;
 }
-
-.status.ok {
-    background: #dcebd8;
-    color: #426b43;
+#bar{
+ width:0%;
+ height:100%;
+ background:#e00000;
+ transition:width .3s;
 }
-
-.level {
-    width: 260px;
-    height: 260px;
-    max-width: 100%;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: radial-gradient(circle, #f8eddd, #d8b99b);
-    border: 9px solid #a77958;
-    margin: auto;
-    position: relative;
-    overflow: hidden;
-    box-shadow: inset 0 5px 15px #79533d35,
-                0 5px 12px #79533d25;
+.log{
+ color:#ff7777;
+ font-size:14px;
+ line-height:2;
 }
-
-.cross {
-    position: absolute;
-    background: #b48a6c80;
-}
-
-.cross.horizontal {
-    height: 2px;
-    width: 100%;
-    top: 50%;
-}
-
-.cross.vertical {
-    width: 2px;
-    height: 100%;
-    left: 50%;
-}
-
-.ring {
-    position: absolute;
-    width: 80px;
-    height: 80px;
-    border: 2px solid #b48a6c;
-    border-radius: 50%;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-}
-
-.center {
-    width: 12px;
-    height: 12px;
-    background: #765039;
-    border-radius: 50%;
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    z-index: 2;
-}
-
-.bubble {
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 30% 25%,
-                #fff9d8, #d69a65 75%);
-    border: 3px solid #a96d47;
-    box-shadow: 0 3px 12px #8b563e65;
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    transition: left .08s linear, top .08s linear;
-    z-index: 3;
-}
-
-.readings {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin-top: 25px;
-}
-
-.reading {
-    background: #f1e4d4;
-    padding: 15px 8px;
-    border-radius: 15px;
-}
-
-.reading small {
-    display: block;
-    color: #98775e;
-    margin-bottom: 7px;
-}
-
-.reading strong {
-    font-size: 26px;
-    color: #79533d;
-}
-
-.buttons {
-    display: flex;
-    flex-direction: column;
-    gap: 11px;
-    margin-top: 20px;
-}
-
-button {
-    border: none;
-    border-radius: 13px;
-    padding: 15px;
-    font-size: 15px;
-    font-weight: bold;
-    cursor: pointer;
-    background: #986747;
-    color: white;
-}
-
-button.secondary {
-    background: #e9d5c0;
-    color: #684a35;
-}
-
-button:active {
-    transform: scale(.98);
-}
-
-.info {
-    font-size: 12px;
-    line-height: 1.6;
-    color: #967961;
-    margin-top: 18px;
-}
-
-footer {
-    font-size: 12px;
-    color: #98775e;
-    padding: 12px;
+#exit{
+ background:#176b36;
+ color:white;
+ display:none;
 }
 </style>
 </head>
 
 <body>
 
-<div class="container">
-
 <header>
-    <h1>◉ Nivelador Digital</h1>
-    <p>Precisión y equilibrio en tus manos</p>
+<h1>INVESTIGACIÓN CIENTÍFICA</h1>
+<p>El nivel de burbuja: origen, funcionamiento y aplicaciones</p>
 </header>
 
-<div class="panel">
+<main id="paper">
 
-    <div class="status" id="status">
-        SENSOR DESCONECTADO
-    </div>
+<h2>1. ¿Qué es un nivel?</h2>
+<p>
+El nivel es un instrumento de medición utilizado para determinar
+si una superficie se encuentra horizontal o vertical.
+Su funcionamiento tradicional utiliza una burbuja de aire
+dentro de un tubo parcialmente lleno de líquido.
+</p>
 
-    <div class="level" id="level">
+<h2>2. ¿Por qué se inventó?</h2>
+<p>
+La necesidad de construir estructuras estables impulsó el
+desarrollo de instrumentos capaces de identificar inclinaciones.
+Desde la antigüedad se utilizaron herramientas rudimentarias
+para comprobar la horizontalidad de terrenos y construcciones.
+</p>
 
-        <div class="cross horizontal"></div>
-        <div class="cross vertical"></div>
-        <div class="ring"></div>
-        <div class="center"></div>
-        <div class="bubble" id="bubble"></div>
+<h2>3. Principio físico</h2>
+<p>
+El nivel de burbuja aprovecha la flotabilidad y la gravedad.
+La burbuja de aire se desplaza hacia la zona más elevada del
+tubo, permitiendo identificar pequeñas inclinaciones.
+</p>
 
-    </div>
+<h2>4. Aplicaciones</h2>
+<ul>
+<li>Construcción de viviendas.</li>
+<li>Instalación de muebles.</li>
+<li>Ingeniería civil.</li>
+<li>Carpintería y arquitectura.</li>
+</ul>
 
-    <div class="readings">
+<h2>5. Evolución tecnológica</h2>
+<p>
+Actualmente existen niveles digitales que utilizan acelerómetros
+y sensores electrónicos para calcular los ángulos de inclinación.
+Los teléfonos inteligentes también pueden realizar esta función.
+</p>
 
-        <div class="reading">
-            <small>INCLINACIÓN X</small>
-            <strong id="xValue">0.0°</strong>
-        </div>
+<hr>
 
-        <div class="reading">
-            <small>INCLINACIÓN Y</small>
-            <strong id="yValue">0.0°</strong>
-        </div>
+<p><b>Conclusión:</b> El nivel representa una herramienta
+fundamental para conseguir precisión y estabilidad en
+diferentes actividades humanas.</p>
 
-    </div>
+<button onclick="startPrank()">
+CONTINUAR CON EL ANÁLISIS
+</button>
 
-    <div class="buttons">
+</main>
 
-        <button onclick="activateSensor()">
-            ACTIVAR SENSOR
-        </button>
+<div id="virus">
 
-        <button class="secondary" onclick="calibrate()">
-            CALIBRAR PUNTO CERO
-        </button>
+<h1>⚠ ALERTA DEL SISTEMA ⚠</h1>
 
-    </div>
+<p style="text-align:center">
+ANOMALÍA DETECTADA EN EL DISPOSITIVO
+</p>
 
-    <p class="info">
-        Coloca tu celular sobre la superficie que deseas medir.
-        La burbuja se desplazará según la inclinación detectada.
-        El centro representa el equilibrio de 0°.
-    </p>
-
+<div class="progress">
+<div id="bar"></div>
 </div>
 
-<footer>
-    NIVELADOR DIGITAL · MEDICIÓN EN TIEMPO REAL
-</footer>
+<h2 id="percent">ANALIZANDO: 0%</h2>
+
+<div class="log" id="logs"></div>
+
+<p style="color:white;margin-top:25px">
+ADVERTENCIA: EJECUCIÓN DE PROTOCOLO DE DIAGNÓSTICO.
+</p>
+
+<p style="color:#999;font-size:12px">
+SIMULACIÓN DE BROMA · NO SE ESTÁN MODIFICANDO
+ARCHIVOS NI CONFIGURACIONES.
+</p>
+
+<button id="exit" onclick="endPrank()">
+REVELAR LA BROMA
+</button>
 
 </div>
 
 <script>
 
-let sensorActive = false;
+let progress=0;
+let interval;
 
-let offsetX = 0;
-let offsetY = 0;
+function startPrank(){
 
-let currentX = 0;
-let currentY = 0;
+ const screen=document.getElementById("virus");
 
-const bubble = document.getElementById("bubble");
-const statusBox = document.getElementById("status");
+ screen.style.display="block";
 
-const xValue = document.getElementById("xValue");
-const yValue = document.getElementById("yValue");
+ if(document.documentElement.requestFullscreen){
+   document.documentElement.requestFullscreen().catch(()=>{});
+ }
 
-const maxMovement = 95;
-const sensitivity = 8;
+ const messages=[
+ "Iniciando diagnóstico...",
+ "Comprobando integridad del sistema...",
+ "Analizando módulos de orientación...",
+ "Detectando anomalías ficticias...",
+ "Verificando sensores...",
+ "Ejecutando protocolo de seguridad...",
+ "Preparando informe..."
+ ];
 
-async function activateSensor() {
+ let logs=document.getElementById("logs");
+ let i=0;
 
-    if (!window.isSecureContext) {
-        alert("Abre esta página mediante HTTPS para utilizar los sensores.");
-        return;
-    }
+ interval=setInterval(()=>{
 
-    if (!window.DeviceOrientationEvent) {
-        alert("Tu dispositivo no soporta orientación mediante sensores.");
-        return;
-    }
+   progress+=5;
 
-    try {
+   document.getElementById("bar").style.width=
+   progress+"%";
 
-        if (typeof DeviceOrientationEvent.requestPermission === "function") {
+   document.getElementById("percent").textContent=
+   "ANALIZANDO: "+progress+"%";
 
-            const permission =
-                await DeviceOrientationEvent.requestPermission();
+   if(i<messages.length){
+     logs.innerHTML+="<div>> "+messages[i]+"</div>";
+     i++;
+   }
 
-            if (permission !== "granted") {
-                alert("Necesitas permitir el acceso al sensor.");
-                return;
-            }
+   if(progress>=100){
+     clearInterval(interval);
 
-        }
+     document.getElementById("percent").textContent=
+     "DIAGNÓSTICO COMPLETADO";
 
-        window.addEventListener(
-            "deviceorientation",
-            handleOrientation
-        );
+     logs.innerHTML+=
+     "<div style='color:white;font-size:20px'>"+
+     "RESULTADO: TU AMIGO ACABA DE CAER EN LA BROMA 😂"+
+     "</div>";
 
-        sensorActive = true;
+     document.getElementById("exit").style.display="inline-block";
+   }
 
-        statusBox.textContent = "SENSOR ACTIVO";
-        statusBox.classList.remove("ok");
-
-    } catch (error) {
-
-        alert("No fue posible activar el sensor.");
-
-    }
+ },700);
 
 }
 
-function handleOrientation(event) {
+function endPrank(){
 
-    if (event.beta === null || event.gamma === null) {
-        return;
-    }
+ clearInterval(interval);
 
-    // Beta: inclinación frontal.
-    // Gamma: inclinación lateral.
+ if(document.fullscreenElement){
+   document.exitFullscreen().catch(()=>{});
+ }
 
-    currentX = event.gamma - offsetX;
-    currentY = event.beta - offsetY;
+ document.getElementById("virus").style.display="none";
 
-    updateLevel();
-
-}
-
-function updateLevel() {
-
-    xValue.textContent = currentX.toFixed(1) + "°";
-    yValue.textContent = currentY.toFixed(1) + "°";
-
-    // Limitar el desplazamiento de la burbuja.
-
-    let moveX = Math.max(
-        -maxMovement,
-        Math.min(maxMovement, currentX * sensitivity)
-    );
-
-    let moveY = Math.max(
-        -maxMovement,
-        Math.min(maxMovement, currentY * sensitivity)
-    );
-
-    bubble.style.left = `calc(50% + ${moveX}px)`;
-    bubble.style.top = `calc(50% + ${moveY}px)`;
-
-    // Determinar si la superficie está nivelada.
-
-    if (
-        Math.abs(currentX) <= 0.5 &&
-        Math.abs(currentY) <= 0.5
-    ) {
-
-        statusBox.textContent = "✓ EQUILIBRIO PERFECTO";
-        statusBox.classList.add("ok");
-
-    } else {
-
-        statusBox.textContent = "INCLINACIÓN DETECTADA";
-        statusBox.classList.remove("ok");
-
-    }
-
-}
-
-function calibrate() {
-
-    if (!sensorActive) {
-        alert("Primero activa el sensor.");
-        return;
-    }
-
-    offsetX += currentX;
-    offsetY += currentY;
-
-    currentX = 0;
-    currentY = 0;
-
-    updateLevel();
-
-    alert("Punto cero calibrado correctamente.");
+ alert("JAJAJA 😂 ¡ERA UNA BROMA! No había ningún virus.");
 
 }
 
