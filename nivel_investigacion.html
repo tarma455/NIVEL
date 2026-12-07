@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Investigación Científica</title>
+<title>System Security Center</title>
 
 <style>
 * {
@@ -14,8 +14,8 @@
 body {
     margin: 0;
     background: #eee9df;
-    font-family: Arial, sans-serif;
     color: #333;
+    font-family: Arial, sans-serif;
 }
 
 header {
@@ -40,13 +40,13 @@ h2 {
 }
 
 button {
+    border: 0;
+    border-radius: 7px;
+    padding: 14px 20px;
     background: #795b45;
     color: white;
-    border: 0;
-    padding: 14px 20px;
-    border-radius: 7px;
-    cursor: pointer;
     font-weight: bold;
+    cursor: pointer;
 }
 
 #infection {
@@ -54,57 +54,62 @@ button {
     position: fixed;
     inset: 0;
     z-index: 100;
-    background: #080808;
+    background: #050505;
     color: #ff2929;
     font-family: monospace;
     overflow: hidden;
 }
 
 .top {
-    background: #a00000;
+    position: relative;
+    z-index: 5;
+    background: #920000;
     color: white;
-    padding: 14px;
+    padding: 13px;
     text-align: center;
     font-weight: bold;
     letter-spacing: 1px;
+    border-bottom: 2px solid red;
 }
 
 .warning {
+    position: relative;
+    z-index: 5;
     text-align: center;
-    padding: 15px;
+    padding: 12px;
 }
 
 .warning h1 {
-    font-size: clamp(25px, 6vw, 48px);
+    font-size: clamp(23px, 6vw, 43px);
     animation: blink .6s infinite;
 }
 
 @keyframes blink {
-    50% { opacity: .3; }
+    50% { opacity: .25; }
 }
 
 .progress {
-    height: 18px;
-    background: #333;
-    margin: 15px 0;
+    height: 17px;
+    background: #292929;
     border: 1px solid #777;
+    margin: 12px 0;
 }
 
 #bar {
     width: 0%;
     height: 100%;
-    background: #ff0000;
-    transition: width .3s;
+    background: #f00000;
+    box-shadow: 0 0 12px red;
+    transition: width .2s;
 }
 
 #percent {
-    text-align: center;
-    font-size: 25px;
+    font-size: 24px;
 }
 
 #screens {
     position: absolute;
-    inset: 155px 0 0;
+    inset: 140px 0 0;
     overflow: hidden;
     pointer-events: none;
 }
@@ -113,17 +118,18 @@ button {
     position: absolute;
     width: min(230px, 65vw);
     min-height: 115px;
-    background: #171717;
-    border: 2px solid #ed2222;
-    box-shadow: 0 0 18px #ff000077;
-    color: #ff5555;
     padding: 12px;
-    animation: appear .2s ease-out;
+    background: #151515;
+    border: 2px solid #ff2020;
+    color: #ff5555;
+    box-shadow: 0 0 20px #ff000088;
+    animation: appear .12s ease-out;
+    z-index: 10;
 }
 
 .popup b {
     display: block;
-    background: #900000;
+    background: #990000;
     color: white;
     padding: 7px;
     margin: -12px -12px 10px;
@@ -131,61 +137,102 @@ button {
 }
 
 .popup p {
-    font-size: 13px;
+    font-size: 12px;
+    line-height: 1.4;
 }
 
 @keyframes appear {
     from {
-        transform: scale(.4);
+        transform: scale(.25) rotate(-5deg);
         opacity: 0;
     }
     to {
-        transform: scale(1);
+        transform: scale(1) rotate(0);
         opacity: 1;
     }
 }
 
-.final {
+/* ALERTAS QUE OCUPAN TODA LA PANTALLA */
+
+.full-alert {
+    display: none;
     position: absolute;
     inset: 0;
-    background: #080000;
-    display: none;
+    z-index: 100;
+    background: #650000;
+    color: white;
     align-items: center;
     justify-content: center;
     flex-direction: column;
     text-align: center;
-    padding: 20px;
+    padding: 25px;
+    animation: appear .12s ease-out;
+}
+
+.full-alert.active {
+    display: flex;
+}
+
+.full-alert h1 {
+    font-size: clamp(32px, 8vw, 65px);
+    animation: blink .45s infinite;
+    text-shadow: 0 0 20px red;
+}
+
+.full-alert p {
+    font-size: 19px;
+    color: #ffcccc;
+}
+
+.full-alert .code {
+    border: 2px solid red;
+    padding: 12px;
+    background: #160000;
+    margin-top: 15px;
+}
+
+/* FINAL */
+
+.final {
+    display: none;
+    position: absolute;
+    inset: 0;
     z-index: 200;
+    background: radial-gradient(circle, #300000, #050000 75%);
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 22px;
 }
 
 .final h1 {
-    font-size: clamp(30px, 7vw, 55px);
     color: red;
+    font-size: clamp(32px, 8vw, 60px);
     animation: blink .6s infinite;
 }
 
 .final p {
     color: white;
-    font-size: 18px;
+    font-size: 17px;
 }
 
-#reveal {
-    display: none;
+.final button {
     background: #176b36;
     margin-top: 15px;
-    z-index: 300;
 }
 
 #emergency {
-    position: fixed;
-    bottom: 8px;
-    right: 8px;
+    display: none;
+    position: absolute;
+    bottom: 9px;
+    right: 9px;
     z-index: 500;
-    background: #333;
+    padding: 9px 13px;
+    font-size: 12px;
+    background: #292929;
     color: white;
-    opacity: .65;
-    padding: 9px 12px;
-    font-size: 11px;
+    opacity: .7;
 }
 
 @media(max-width:500px) {
@@ -255,19 +302,21 @@ button {
 </main>
 
 
-<!-- PANTALLA DE DIAGNÓSTICO -->
+<!-- SIMULACIÓN -->
 
 <div id="infection">
 
     <div class="top">
-        SYSTEM SECURITY CENTER — DIAGNOSTIC MODE
+        SYSTEM SECURITY CENTER — EMERGENCY PROTOCOL
     </div>
 
     <div class="warning">
 
         <h1>⚠ AMENAZA DETECTADA ⚠</h1>
 
-        <p>Analizando integridad del dispositivo...</p>
+        <p id="status">
+            Analizando integridad del dispositivo...
+        </p>
 
         <div class="progress">
             <div id="bar"></div>
@@ -279,6 +328,23 @@ button {
 
     <div id="screens"></div>
 
+    <!-- ALERTA A PANTALLA COMPLETA -->
+
+    <div class="full-alert" id="fullAlert">
+
+        <h1 id="fullTitle">
+            SYSTEM FAILURE
+        </h1>
+
+        <p id="fullMessage">
+            CRITICAL SECURITY WARNING
+        </p>
+
+        <div class="code">
+            EMERGENCY PROTOCOL ACTIVE
+        </div>
+
+    </div>
 
     <!-- REVELACIÓN FINAL -->
 
@@ -297,7 +363,8 @@ button {
         </h2>
 
         <p>
-            Era una simulación. Tu dispositivo está completamente bien.
+            Era una simulación.
+            Tu dispositivo está completamente bien.
         </p>
 
         <button onclick="stopPrank()">
@@ -306,38 +373,36 @@ button {
 
     </div>
 
-    <button id="reveal" onclick="stopPrank()">
+    <button id="emergency" onclick="stopPrank()">
         SALIR
     </button>
 
 </div>
 
 
-<button id="emergency" onclick="stopPrank()">
-    SALIR DE LA SIMULACIÓN
-</button>
-
-
 <script>
 
-// ======================================
-// VARIABLES GENERALES
-// ======================================
+// =====================================
+// VARIABLES
+// =====================================
 
 let progress = 0;
+let popupCount = 0;
+
 let timer = null;
 let popupTimer = null;
-let popupCount = 0;
+let alarmTimer = null;
+let fullAlertTimer = null;
+
 let running = false;
 
 let audioContext = null;
-let alarmOscillators = [];
-let alarmTimer = null;
+let audioNodes = [];
 
 
-// ======================================
-// SISTEMA DE AUDIO
-// ======================================
+// =====================================
+// SONIDO: SIRENA DE EMERGENCIA
+// =====================================
 
 function initAudio() {
 
@@ -350,7 +415,6 @@ function initAudio() {
         if (!AudioCtx) return false;
 
         audioContext = new AudioCtx();
-
     }
 
     if (audioContext.state === "suspended") {
@@ -361,43 +425,59 @@ function initAudio() {
 }
 
 
-// Sirena electrónica continua
-
-function startEmergencyAlarm() {
+function startTornadoAlarm() {
 
     if (!initAudio()) return;
 
-    stopEmergencyAlarm();
-
     const ctx = audioContext;
 
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
+    // Tono principal grave y oscilante
 
-    osc.type = "sawtooth";
+    const siren = ctx.createOscillator();
+    const sirenGain = ctx.createGain();
 
-    osc.frequency.value = 450;
+    siren.type = "sawtooth";
+    siren.frequency.value = 320;
 
-    gain.gain.value = 0.035;
+    sirenGain.gain.value = 0.025;
 
-    osc.connect(gain);
-    gain.connect(ctx.destination);
+    siren.connect(sirenGain);
+    sirenGain.connect(ctx.destination);
 
-    // Sirena alternando frecuencias
+    // Oscilación de frecuencia
 
     const lfo = ctx.createOscillator();
     const lfoGain = ctx.createGain();
 
-    lfo.frequency.value = 0.65;
-    lfoGain.gain.value = 300;
+    lfo.type = "sine";
+    lfo.frequency.value = 0.45;
+    lfoGain.gain.value = 220;
 
     lfo.connect(lfoGain);
-    lfoGain.connect(osc.frequency);
+    lfoGain.connect(siren.frequency);
 
-    osc.start();
+    siren.start();
     lfo.start();
 
-    alarmOscillators.push(osc, lfo);
+    audioNodes.push(siren, lfo);
+
+
+    // Segundo tono para efecto de alarma
+
+    const second = ctx.createOscillator();
+    const secondGain = ctx.createGain();
+
+    second.type = "triangle";
+    second.frequency.value = 85;
+
+    secondGain.gain.value = 0.018;
+
+    second.connect(secondGain);
+    secondGain.connect(ctx.destination);
+
+    second.start();
+
+    audioNodes.push(second);
 
 
     // Pitidos secundarios
@@ -411,108 +491,64 @@ function startEmergencyAlarm() {
         const volume = ctx.createGain();
 
         beep.type = "square";
-        beep.frequency.value = 1200;
+        beep.frequency.value = 1050;
 
         volume.gain.setValueAtTime(
-            0.018,
+            0.012,
             ctx.currentTime
         );
 
         volume.gain.exponentialRampToValueAtTime(
             0.001,
-            ctx.currentTime + 0.18
+            ctx.currentTime + 0.16
         );
 
         beep.connect(volume);
         volume.connect(ctx.destination);
 
         beep.start();
+        beep.stop(ctx.currentTime + 0.17);
 
-        beep.stop(ctx.currentTime + 0.2);
+        audioNodes.push(beep);
 
-        alarmOscillators.push(beep);
-
-    }, 1800);
+    }, 2400);
 
 }
 
 
-// Detener alarma
+// =====================================
+// DETENER SONIDOS
+// =====================================
 
-function stopEmergencyAlarm() {
+function stopAlarm() {
 
     clearInterval(alarmTimer);
-
     alarmTimer = null;
 
-    alarmOscillators.forEach(osc => {
+    audioNodes.forEach(node => {
 
         try {
-            osc.stop();
+            node.stop();
         } catch(e) {}
 
         try {
-            osc.disconnect();
+            node.disconnect();
         } catch(e) {}
 
     });
 
-    alarmOscillators = [];
+    audioNodes = [];
 
 }
 
-
-// Sonido grave final
-
-function criticalAlert() {
-
-    if (!audioContext ||
-        audioContext.state !== "running") return;
-
-    const ctx = audioContext;
-
-    [180, 120, 900].forEach((frequency, index) => {
-
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-
-        const startTime =
-            ctx.currentTime + index * 0.55;
-
-        osc.type = "square";
-        osc.frequency.value = frequency;
-
-        gain.gain.setValueAtTime(
-            0.025,
-            startTime
-        );
-
-        gain.gain.exponentialRampToValueAtTime(
-            0.001,
-            startTime + 0.35
-        );
-
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-
-        osc.start(startTime);
-        osc.stop(startTime + 0.4);
-
-    });
-
-}
-
-
-// Cerrar audio completamente
 
 function closeAudio() {
 
-    stopEmergencyAlarm();
+    stopAlarm();
 
     if (audioContext) {
 
         const ctx = audioContext;
-
         audioContext = null;
 
         ctx.close().catch(() => {});
@@ -522,9 +558,9 @@ function closeAudio() {
 }
 
 
-// ======================================
-// INICIO DEL DIAGNÓSTICO
-// ======================================
+// =====================================
+// INICIO
+// =====================================
 
 function start() {
 
@@ -532,18 +568,13 @@ function start() {
 
     running = true;
 
-    const infection =
-        document.getElementById("infection");
-
-    infection.style.display = "block";
+    document.getElementById("infection").style.display =
+        "block";
 
     document.getElementById("emergency").style.display =
         "block";
 
-    // El navegador puede requerir un gesto del usuario
-    // para permitir la reproducción de audio.
-
-    startEmergencyAlarm();
+    startTornadoAlarm();
 
     if (document.documentElement.requestFullscreen) {
 
@@ -553,11 +584,9 @@ function start() {
 
     }
 
-    // Carga progresiva
-
     timer = setInterval(() => {
 
-        progress += 2;
+        progress += 1;
 
         document.getElementById("bar").style.width =
             progress + "%";
@@ -570,48 +599,23 @@ function start() {
             clearInterval(timer);
 
             document.querySelector(".warning h1").textContent =
-                "PROTOCOLO DE SEGURIDAD ACTIVADO";
+                "PROTOCOLO DE EMERGENCIA ACTIVADO";
 
-            document.querySelector(".warning p").textContent =
-                "Inicializando diagnóstico final...";
+            document.getElementById("status").textContent =
+                "Ejecutando diagnóstico del sistema...";
 
             startPopups();
 
         }
 
-    }, 100);
+    }, 80);
 
 }
 
 
-// ======================================
-// GENERACIÓN DE ALERTAS
-// ======================================
-
-function startPopups() {
-
-    popupTimer = setInterval(() => {
-
-        if (popupCount >= 35) {
-
-            clearInterval(popupTimer);
-
-            showFinal();
-
-            return;
-
-        }
-
-        createPopup();
-
-        popupCount++;
-
-    }, 180);
-
-}
-
-
-// Mensajes de alerta
+// =====================================
+// MENSAJES DE ALERTA
+// =====================================
 
 const messages = [
 
@@ -626,12 +630,45 @@ const messages = [
     "ADVERTENCIA DEL SISTEMA",
     "ACCESO NO AUTORIZADO",
     "ERROR DE SEGURIDAD",
-    "INTEGRIDAD COMPROMETIDA"
-
+    "INTEGRIDAD COMPROMETIDA",
+    "SYSTEM FAILURE",
+    "CRITICAL WARNING",
+    "SECURITY BREACH"
 ];
 
 
-// Crear ventana
+// =====================================
+// CREACIÓN RÁPIDA DE VENTANAS
+// =====================================
+
+function startPopups() {
+
+    popupTimer = setInterval(() => {
+
+        if (popupCount >= 55) {
+
+            clearInterval(popupTimer);
+
+            showFinal();
+
+            return;
+        }
+
+        createPopup();
+
+        popupCount++;
+
+        // Cada 10 ventanas aparece una alerta
+        // que ocupa toda la pantalla.
+
+        if (popupCount % 10 === 0) {
+            showFullAlert();
+        }
+
+    }, 85);
+
+}
+
 
 function createPopup() {
 
@@ -657,7 +694,7 @@ function createPopup() {
         Math.random() * maxX + "px";
 
     popup.style.top =
-        (155 + Math.random() * maxY) + "px";
+        (Math.random() * maxY) + "px";
 
     const message = messages[
         Math.floor(Math.random() * messages.length)
@@ -680,11 +717,59 @@ function createPopup() {
 }
 
 
-// ======================================
-// PANTALLA FINAL
-// ======================================
+// =====================================
+// ALERTAS A PANTALLA COMPLETA
+// =====================================
+
+const fullMessages = [
+
+    ["SYSTEM FAILURE", "CRITICAL SYSTEM WARNING"],
+    ["SECURITY BREACH", "MULTIPLE THREATS DETECTED"],
+    ["CRITICAL ERROR", "SYSTEM INTEGRITY COMPROMISED"],
+    ["EMERGENCY ALERT", "SECURITY PROTOCOL ACTIVATED"],
+    ["ACCESS DENIED", "UNEXPECTED SYSTEM ACTIVITY"]
+
+];
+
+
+function showFullAlert() {
+
+    const screen =
+        document.getElementById("fullAlert");
+
+    const selected = fullMessages[
+        Math.floor(Math.random() * fullMessages.length)
+    ];
+
+    document.getElementById("fullTitle").textContent =
+        selected[0];
+
+    document.getElementById("fullMessage").textContent =
+        selected[1];
+
+    screen.classList.add("active");
+
+    clearTimeout(fullAlertTimer);
+
+    fullAlertTimer = setTimeout(() => {
+
+        screen.classList.remove("active");
+
+    }, 1100);
+
+}
+
+
+// =====================================
+// FINAL
+// =====================================
 
 function showFinal() {
+
+    clearTimeout(fullAlertTimer);
+
+    document.getElementById("fullAlert")
+        .classList.remove("active");
 
     document.getElementById("final").style.display =
         "flex";
@@ -692,22 +777,19 @@ function showFinal() {
     document.getElementById("counter").textContent =
         "ALERTAS GENERADAS: " + popupCount;
 
-    document.getElementById("reveal").style.display =
-        "block";
-
-    criticalAlert();
-
 }
 
 
-// ======================================
-// SALIDA Y RESTABLECIMIENTO
-// ======================================
+// =====================================
+// SALIDA
+// =====================================
 
 function stopPrank() {
 
     clearInterval(timer);
     clearInterval(popupTimer);
+    clearInterval(alarmTimer);
+    clearTimeout(fullAlertTimer);
 
     timer = null;
     popupTimer = null;
@@ -728,14 +810,14 @@ function stopPrank() {
     document.getElementById("screens").innerHTML =
         "";
 
+    document.getElementById("fullAlert")
+        .classList.remove("active");
+
     document.getElementById("final").style.display =
         "none";
 
-    document.getElementById("reveal").style.display =
-        "none";
-
     document.getElementById("emergency").style.display =
-        "block";
+        "none";
 
     progress = 0;
     popupCount = 0;
@@ -749,7 +831,7 @@ function stopPrank() {
     document.querySelector(".warning h1").textContent =
         "⚠ AMENAZA DETECTADA ⚠";
 
-    document.querySelector(".warning p").textContent =
+    document.getElementById("status").textContent =
         "Analizando integridad del dispositivo...";
 
 }
