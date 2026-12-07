@@ -4,81 +4,202 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Investigación del Nivel</title>
+<title>Investigación Científica</title>
 
 <style>
-*{box-sizing:border-box}
+*{
+ box-sizing:border-box;
+}
+
 body{
  margin:0;
- font-family:Arial,sans-serif;
  background:#eee9df;
- color:#292929;
+ font-family:Arial,sans-serif;
+ color:#333;
 }
+
 header{
  background:#795b45;
  color:white;
- padding:25px;
  text-align:center;
+ padding:25px;
 }
+
 main{
  max-width:850px;
  margin:25px auto;
- padding:20px;
+ padding:25px;
  background:white;
  border-radius:12px;
- box-shadow:0 5px 20px #0002;
  line-height:1.7;
+ box-shadow:0 5px 20px #0002;
 }
-h2{color:#795b45}
+
+h2{
+ color:#795b45;
+}
+
 button{
- border:0;
- padding:13px 20px;
- border-radius:8px;
  background:#795b45;
  color:white;
+ border:0;
+ padding:14px 20px;
+ border-radius:7px;
  cursor:pointer;
- margin:8px 0;
+ font-weight:bold;
 }
-#virus{
+
+#infection{
  display:none;
  position:fixed;
  inset:0;
- z-index:10;
- background:#090909;
- color:#ff3333;
- padding:25px;
+ z-index:100;
+ background:#080808;
+ color:#ff2929;
  font-family:monospace;
- overflow:auto;
+ overflow:hidden;
 }
-#virus h1{
+
+.top{
+ background:#a00000;
+ color:white;
+ padding:14px;
  text-align:center;
- font-size:clamp(24px,6vw,45px);
- animation:blink .7s infinite;
+ font-weight:bold;
+ letter-spacing:1px;
 }
+
+.warning{
+ text-align:center;
+ padding:15px;
+}
+
+.warning h1{
+ font-size:clamp(25px,6vw,48px);
+ animation:blink .6s infinite;
+}
+
 @keyframes blink{
  50%{opacity:.3}
 }
+
 .progress{
- width:100%;
  height:18px;
  background:#333;
- margin:20px 0;
+ margin:15px 0;
+ border:1px solid #777;
 }
+
 #bar{
  width:0%;
  height:100%;
- background:#e00000;
+ background:#ff0000;
  transition:width .3s;
 }
-.log{
- color:#ff7777;
- font-size:14px;
- line-height:2;
+
+#percent{
+ text-align:center;
+ font-size:25px;
 }
-#exit{
- background:#176b36;
+
+#screens{
+ position:absolute;
+ inset:155px 0 0;
+ overflow:hidden;
+ pointer-events:none;
+}
+
+.popup{
+ position:absolute;
+ width:230px;
+ min-height:115px;
+ background:#171717;
+ border:2px solid #ed2222;
+ box-shadow:0 0 18px #ff000077;
+ color:#ff5555;
+ padding:12px;
+ animation:appear .2s ease-out;
+}
+
+.popup b{
+ display:block;
+ background:#900000;
  color:white;
+ padding:7px;
+ margin:-12px -12px 10px;
+ font-size:12px;
+}
+
+.popup p{
+ font-size:13px;
+}
+
+@keyframes appear{
+ from{
+  transform:scale(.4);
+  opacity:0;
+ }
+ to{
+  transform:scale(1);
+  opacity:1;
+ }
+}
+
+.final{
+ position:absolute;
+ inset:0;
+ background:#080000;
  display:none;
+ align-items:center;
+ justify-content:center;
+ flex-direction:column;
+ text-align:center;
+ padding:20px;
+ z-index:200;
+}
+
+.final h1{
+ font-size:clamp(30px,7vw,55px);
+ color:red;
+ animation:blink .6s infinite;
+}
+
+.final p{
+ color:white;
+ font-size:18px;
+}
+
+#reveal{
+ display:none;
+ position:absolute;
+ bottom:20px;
+ left:50%;
+ transform:translateX(-50%);
+ background:#176b36;
+ z-index:300;
+ white-space:nowrap;
+}
+
+#emergency{
+ position:fixed;
+ bottom:8px;
+ right:8px;
+ z-index:500;
+ background:#333;
+ color:white;
+ opacity:.55;
+ padding:8px 12px;
+ font-size:11px;
+}
+
+@media(max-width:500px){
+ main{
+  margin:12px;
+  padding:18px;
+ }
+ .popup{
+  width:min(210px,65vw);
+ }
 }
 </style>
 </head>
@@ -87,164 +208,297 @@ button{
 
 <header>
 <h1>INVESTIGACIÓN CIENTÍFICA</h1>
-<p>El nivel de burbuja: origen, funcionamiento y aplicaciones</p>
+<p>Historia y evolución del nivel de burbuja</p>
 </header>
 
-<main id="paper">
+<main>
 
-<h2>1. ¿Qué es un nivel?</h2>
+<h2>1. Historia del nivel</h2>
+
 <p>
-El nivel es un instrumento de medición utilizado para determinar
-si una superficie se encuentra horizontal o vertical.
-Su funcionamiento tradicional utiliza una burbuja de aire
-dentro de un tubo parcialmente lleno de líquido.
+El nivel es una herramienta utilizada para determinar
+la horizontalidad y verticalidad de superficies.
+Su desarrollo fue fundamental para la arquitectura
+y la ingeniería.
 </p>
 
-<h2>2. ¿Por qué se inventó?</h2>
+<h2>2. Funcionamiento</h2>
+
 <p>
-La necesidad de construir estructuras estables impulsó el
-desarrollo de instrumentos capaces de identificar inclinaciones.
-Desde la antigüedad se utilizaron herramientas rudimentarias
-para comprobar la horizontalidad de terrenos y construcciones.
+El instrumento tradicional utiliza una burbuja
+de aire dentro de un tubo con líquido.
+La gravedad permite identificar las inclinaciones.
 </p>
 
-<h2>3. Principio físico</h2>
+<h2>3. Tecnología moderna</h2>
+
 <p>
-El nivel de burbuja aprovecha la flotabilidad y la gravedad.
-La burbuja de aire se desplaza hacia la zona más elevada del
-tubo, permitiendo identificar pequeñas inclinaciones.
+Los dispositivos actuales utilizan sensores
+electrónicos para calcular ángulos y detectar
+variaciones de posición.
 </p>
 
 <h2>4. Aplicaciones</h2>
+
 <ul>
-<li>Construcción de viviendas.</li>
-<li>Instalación de muebles.</li>
+<li>Construcción.</li>
+<li>Arquitectura.</li>
+<li>Carpintería.</li>
 <li>Ingeniería civil.</li>
-<li>Carpintería y arquitectura.</li>
 </ul>
 
-<h2>5. Evolución tecnológica</h2>
+<h2>5. Conclusión</h2>
+
 <p>
-Actualmente existen niveles digitales que utilizan acelerómetros
-y sensores electrónicos para calcular los ángulos de inclinación.
-Los teléfonos inteligentes también pueden realizar esta función.
+La evolución del nivel demuestra cómo la tecnología
+ha permitido mejorar la precisión de las mediciones.
 </p>
 
 <hr>
 
-<p><b>Conclusión:</b> El nivel representa una herramienta
-fundamental para conseguir precisión y estabilidad en
-diferentes actividades humanas.</p>
-
-<button onclick="startPrank()">
-CONTINUAR CON EL ANÁLISIS
+<button onclick="start()">
+INICIAR ANÁLISIS FINAL
 </button>
 
 </main>
 
-<div id="virus">
 
-<h1>⚠ ALERTA DEL SISTEMA ⚠</h1>
+<div id="infection">
 
-<p style="text-align:center">
-ANOMALÍA DETECTADA EN EL DISPOSITIVO
-</p>
+<div class="top">
+SYSTEM SECURITY CENTER — DIAGNOSTIC MODE
+</div>
+
+<div class="warning">
+
+<h1>⚠ AMENAZA DETECTADA ⚠</h1>
+
+<p>Analizando integridad del dispositivo...</p>
 
 <div class="progress">
 <div id="bar"></div>
 </div>
 
-<h2 id="percent">ANALIZANDO: 0%</h2>
+<div id="percent">0%</div>
 
-<div class="log" id="logs"></div>
+</div>
 
-<p style="color:white;margin-top:25px">
-ADVERTENCIA: EJECUCIÓN DE PROTOCOLO DE DIAGNÓSTICO.
+<div id="screens"></div>
+
+
+<div class="final" id="final">
+
+<h1>DISPOSITIVO INFECTADO</h1>
+
+<p>SE HAN DETECTADO MÚLTIPLES ALERTAS</p>
+
+<p id="counter"></p>
+
+<br>
+
+<h2 style="color:#55ff88">
+JAJAJA 😂 ¡HAS CAÍDO!
+</h2>
+
+<p>
+Era una simulación. Tu dispositivo está completamente bien.
 </p>
 
-<p style="color:#999;font-size:12px">
-SIMULACIÓN DE BROMA · NO SE ESTÁN MODIFICANDO
-ARCHIVOS NI CONFIGURACIONES.
-</p>
-
-<button id="exit" onclick="endPrank()">
-REVELAR LA BROMA
+<button onclick="stopPrank()">
+VOLVER A LA NORMALIDAD
 </button>
 
 </div>
 
+<button id="reveal" onclick="stopPrank()">
+SALIR
+</button>
+
+</div>
+
+
+<button id="emergency" onclick="stopPrank()">
+Salir de la simulación
+</button>
+
+
 <script>
 
 let progress=0;
-let interval;
+let timer=null;
+let popupTimer=null;
+let popupCount=0;
+let running=false;
 
-function startPrank(){
+const messages=[
 
- const screen=document.getElementById("virus");
+"ERROR DEL SISTEMA",
+"AMENAZA DETECTADA",
+"DISPOSITIVO INFECTADO",
+"ANÁLISIS DE SEGURIDAD",
+"FALLO DE INTEGRIDAD",
+"ALERTA CRÍTICA",
+"PROTOCOLO DE EMERGENCIA",
+"ANOMALÍA DETECTADA",
+"ADVERTENCIA DEL SISTEMA",
+"ACCESO NO AUTORIZADO",
+"ERROR DE SEGURIDAD",
+"INTEGRIDAD COMPROMETIDA"
 
- screen.style.display="block";
+];
+
+
+function start(){
+
+ if(running)return;
+
+ running=true;
+
+ document.getElementById("infection").style.display="block";
+
+ document.getElementById("emergency").style.display="none";
 
  if(document.documentElement.requestFullscreen){
-   document.documentElement.requestFullscreen().catch(()=>{});
+  document.documentElement.requestFullscreen()
+  .catch(()=>{});
  }
 
- const messages=[
- "Iniciando diagnóstico...",
- "Comprobando integridad del sistema...",
- "Analizando módulos de orientación...",
- "Detectando anomalías ficticias...",
- "Verificando sensores...",
- "Ejecutando protocolo de seguridad...",
- "Preparando informe..."
- ];
+ timer=setInterval(()=>{
 
- let logs=document.getElementById("logs");
- let i=0;
+  progress+=2;
 
- interval=setInterval(()=>{
+  document.getElementById("bar").style.width=
+  progress+"%";
 
-   progress+=5;
+  document.getElementById("percent").textContent=
+  progress+"%";
 
-   document.getElementById("bar").style.width=
-   progress+"%";
+  if(progress>=100){
 
-   document.getElementById("percent").textContent=
-   "ANALIZANDO: "+progress+"%";
+   clearInterval(timer);
 
-   if(i<messages.length){
-     logs.innerHTML+="<div>> "+messages[i]+"</div>";
-     i++;
-   }
+   document.querySelector(".warning h1").textContent=
+   "PROTOCOLO DE SEGURIDAD ACTIVADO";
 
-   if(progress>=100){
-     clearInterval(interval);
+   document.querySelector(".warning p").textContent=
+   "Inicializando diagnóstico final...";
 
-     document.getElementById("percent").textContent=
-     "DIAGNÓSTICO COMPLETADO";
+   startPopups();
 
-     logs.innerHTML+=
-     "<div style='color:white;font-size:20px'>"+
-     "RESULTADO: TU AMIGO ACABA DE CAER EN LA BROMA 😂"+
-     "</div>";
+  }
 
-     document.getElementById("exit").style.display="inline-block";
-   }
-
- },700);
+ },100);
 
 }
 
-function endPrank(){
 
- clearInterval(interval);
+function startPopups(){
+
+ popupTimer=setInterval(()=>{
+
+  if(popupCount>=35){
+
+   clearInterval(popupTimer);
+
+   showFinal();
+
+   return;
+
+  }
+
+  createPopup();
+
+  popupCount++;
+
+ },180);
+
+}
+
+
+function createPopup(){
+
+ const container=document.getElementById("screens");
+
+ const popup=document.createElement("div");
+
+ popup.className="popup";
+
+ const maxX=Math.max(0,window.innerWidth-240);
+ const maxY=Math.max(0,window.innerHeight-300);
+
+ popup.style.left=Math.random()*maxX+"px";
+
+ popup.style.top=
+ (155+Math.random()*maxY)+"px";
+
+ const message=messages[
+ Math.floor(Math.random()*messages.length)
+ ];
+
+ popup.innerHTML=`
+
+ <b>⚠ SECURITY ALERT</b>
+
+ <strong>${message}</strong>
+
+ <p>
+ Se requiere intervención del administrador del sistema.
+ </p>
+
+ `;
+
+ container.appendChild(popup);
+
+}
+
+
+function showFinal(){
+
+ document.getElementById("final").style.display="flex";
+
+ document.getElementById("counter").textContent=
+ "ALERTAS GENERADAS: "+popupCount;
+
+ document.getElementById("reveal").style.display="block";
+
+}
+
+
+function stopPrank(){
+
+ clearInterval(timer);
+ clearInterval(popupTimer);
+
+ running=false;
 
  if(document.fullscreenElement){
-   document.exitFullscreen().catch(()=>{});
+
+  document.exitFullscreen().catch(()=>{});
+
  }
 
- document.getElementById("virus").style.display="none";
+ document.getElementById("infection").style.display="none";
 
- alert("JAJAJA 😂 ¡ERA UNA BROMA! No había ningún virus.");
+ document.getElementById("screens").innerHTML="";
+
+ document.getElementById("final").style.display="none";
+
+ document.getElementById("reveal").style.display="none";
+
+ document.getElementById("emergency").style.display="block";
+
+ progress=0;
+ popupCount=0;
+
+ document.getElementById("bar").style.width="0%";
+
+ document.getElementById("percent").textContent="0%";
+
+ document.querySelector(".warning h1").textContent=
+ "⚠ AMENAZA DETECTADA ⚠";
+
+ document.querySelector(".warning p").textContent=
+ "Analizando integridad del dispositivo...";
 
 }
 
