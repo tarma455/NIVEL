@@ -324,6 +324,119 @@ Salir de la simulación
 
 <script>
 
+
+let audioContext = null;
+let alarmOscillators = [];
+let alarmTimer = null;
+
+startEmergencyAlarm();
+function startEmergencyAlarm(){
+
+    if(!audioContext){
+        audioContext = new (
+            window.AudioContext ||
+            window.webkitAudioContext
+        )();
+    }
+
+    audioContext.resume();
+
+    stopEmergencyAlarm();
+
+    const ctx = audioContext;
+
+    // Sirena principal
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+
+    osc.type = "sawtooth";
+    osc.frequency.setValueAtTime(450,ctx.currentTime);
+
+    gain.gain.setValueAtTime(0.055,ctx.currentTime);
+
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+
+    osc.start();
+
+    // Oscilación de la sirena
+    osc.frequency.setValueAtTime(450,ctx.currentTime);
+
+    osc.frequency.linearRampToValueAtTime(
+        1050,ctx.currentTime+0.8
+    );
+
+    osc.frequency.linearRampToValueAtTime(
+        450,ctx.currentTime+1.6
+    );
+
+    const lfo=ctx.createOscillator();
+    const lfoGain=ctx.createGain();
+
+    lfo.frequency.value=0.65;
+    lfoGain.gain.value=300;
+
+    lfo.connect(lfoGain);
+    lfoGain.connect(osc.frequency);
+
+    lfo.start();
+
+    alarmOscillators.push(osc,lfo);
+
+    // Pitidos secundarios periódicos
+    alarmTimer=setInterval(()=>{
+
+        if(!audioContext)return;
+
+        const beep=ctx.createOscillator();
+        const volume=ctx.createGain();
+
+        beep.type="square";
+        beep.frequency.value=1200;
+
+        volume.gain.setValueAtTime(
+            0.025,ctx.currentTime
+        );
+
+        volume.gain.exponentialRampToValueAtTime(
+            0.001,ctx.currentTime+0.18
+        );
+
+        beep.connect(volume);
+        volume.connect(ctx.destination);
+
+        beep.start();
+        beep.stop(ctx.currentTime+0.2);
+
+        alarmOscillators.push(beep);
+
+    },1400);
+}
+
+function stopEmergencyAlarm(){
+
+    clearInterval(alarmTimer);
+    alarmTimer=null;
+
+    alarmOscillators.forEach(osc=>{
+        try{osc.stop()}catch(e){}
+        try{osc.disconnect()}catch(e){}
+    });
+
+    alarmOscillators=[];
+}
+
+function closeAudio(){
+
+    stopEmergencyAlarm();
+
+    if(audioContext){
+        audioContext.close();
+        audioContext=null;
+    }
+}
+
+ 
 let progress=0;
 let timer=null;
 let popupTimer=null;
